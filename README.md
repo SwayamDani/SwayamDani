@@ -1,181 +1,81 @@
-<div align="center">
-  <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=35&center=true&vCenter=true&width=500&height=70&duration=4000&lines=Hi+There!+👋;+I'm+Swayam+Dani!;" />
-</div>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0a0f1e&height=200&section=header&text=Swayam%20Dani&fontColor=ffffff&fontSize=64&fontAlignY=44&desc=AI%2FML%20%C2%B7%20Full%20Stack%20%C2%B7%20Cybersecurity&descColor=8892b0&descSize=18&descAlignY=66&animation=fadeIn" />
 
 <div align="center">
-  <a href="https://swayamdani.com">
-    <img src="https://img.shields.io/badge/Portfolio-00D9FF?style=for-the-badge&logo=google-chrome&logoColor=white" alt="Portfolio"/>
-  </a>
-  <a href="https://www.linkedin.com/in/swayam-dani-554091299">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="mailto:swayamdani@swayamdani.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
-  <a href="https://github.com/SwayamDani">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
+
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=15&duration=3000&pause=900&color=0f172a&center=true&vCenter=true&width=460&height=32&lines=AI%2FML+Engineer;Full+Stack+Developer;CS+%40+UC+San+Diego;Problem+Solver" alt="Typing SVG" />
+
+<br/>
+
+<a href="https://swayamdani.com"><img src="https://img.shields.io/badge/Portfolio-0f172a?style=flat-square&logo=vercel&logoColor=white" /></a>
+<a href="https://www.linkedin.com/in/swayam-dani-554091299"><img src="https://img.shields.io/badge/LinkedIn-0f172a?style=flat-square&logo=linkedin&logoColor=white" /></a>
+<a href="mailto:sdani025@ucsd.edu"><img src="https://img.shields.io/badge/Email-0f172a?style=flat-square&logo=gmail&logoColor=white" /></a>
+<a href="https://github.com/SwayamDani"><img src="https://img.shields.io/badge/GitHub-0f172a?style=flat-square&logo=github&logoColor=white" /></a>
+
 </div>
 
 <br/>
-<div align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=SwayamDani&theme=tokyonight&hide_border=true&background=0D1117&ring=00D9FF&fire=00D9FF&currStreakLabel=00D9FF" alt="GitHub Streak"/>
-</div>
+
+## About
+
+CS student at **UC San Diego** (3.65 GPA) with coursework in Algorithms, Systems Programming, Cybersecurity, Databases, and Ethics in Tech.
+
+Worked as AI/ML Intern at **HandsInTech**, where I solely built a proprietary political strategy generator using LoRA-adapted LLaMA 3.1-8B and RAG architecture — from data pipeline to production API. Most interested in the intersection of AI systems and engineering rigor: fine-tuning domain-specific models, building infrastructure that makes them useful, and shipping software that combines technical depth with real business value.
+
+<br/>
+
+## Tech
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=SwayamDani&theme=tokyo-night&hide_border=true&bg_color=0D1117&color=00D9FF&line=00D9FF&point=00D9FF&area=true&area_color=00D9FF33" alt="GitHub Activity Graph"/>
+<img src="https://skillicons.dev/icons?i=python,js,ts,java,cpp,react,nextjs,fastapi,nodejs,pytorch,tensorflow,docker,redis,mongodb,firebase,gcp&theme=dark&perline=8" />
 </div>
 
----
+<br/>
 
-## 👨‍💻 About Me
+## Projects
 
-I'm a **Computer Science student at UC San Diego** with a passion for **AI/ML Engineering** and **Full-Stack Development**. Currently working as an AI/ML Intern at HandsInTech, where I'm developing cutting-edge political strategy generators using LLaMA 3.1-8B and RAG architecture.
-
-- 🔭 I'm currently working on **AI-powered applications** using LLMs and advanced NLP techniques
-- 🌱 I'm learning **Advanced Machine Learning**, **Cloud Architecture**, and **Distributed Systems**
-- 💡 I love building projects that solve real-world problems
-- 🎯 **2025 Goals:** Contribute more to Open Source projects and expand my AI/ML expertise
+**[AlphaLens](https://github.com/SwayamDani)** — Quantitative signal research platform: async financial news crawl, semantic embedding with sentence-transformers + pgvector (IVFFlat), alpha feature generation, and real-time Telegram alerts across a 50-stock universe. IC/signal-decay tracking, TimescaleDB-backed backtesting.
+`Python` `FastAPI` `TimescaleDB` `pgvector`
 
 ---
 
-## 💼 Experience
-
-### 🤖 AI/ML Intern @ [HandsInTech](https://handsintech.com)
-*June 2025 - Present*
-
-- 🧠 Developing proprietary political strategy generator using **LoRA-adapted LLaMA 3.1-8B**
-- 🔄 Implementing **RAG architecture** with FastAPI backend and SQLite analytics
-- 🎯 Fine-tuning domain-specific models with real-time crawled data
-- ⚡ Built parallel web scraping across 10 intelligence categories
-
-### 📊 Marketing Operations Intern @ BCOE, UC Riverside
-*July 2025 - September 2025*
-
-- 📈 Optimized Monday.com workflows, boosting team efficiency by **30%**
-- 📋 Created dashboards and training resources for cross-functional teams
-
-### 🎓 Engineering Ambassador @ BCOE, UC Riverside
-*April 2024 - June 2025*
-
-- 🎤 Represented College of Engineering at recruitment events
-- 📈 Contributed to **15% increase** in program applications
+**[Swarm](https://github.com/SwayamDani/Swarm)** — Privacy-first federated AI workspace built at Qualcomm Multiverse Hackathon. Local LLM nodes coordinated through federated RAG with zero data egress. MCP integrations across Gmail, Calendar, Slack, GitHub, and Notion with a Railway relay for peer discovery.
+`Python` `FastAPI` `Ollama` `RAG` `MCP`
 
 ---
 
-## 🛠️ Tech Stack
-
-### Languages
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-
-### AI/ML & Data Science
-![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=flat-square&logo=tensorflow&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
-![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-
-### Frameworks & Libraries
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-
-### Cloud & DevOps
-![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?style=flat-square&logo=google-cloud&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+**[Password Security Assessment Tool](https://github.com/SwayamDani/passwordManager)** · [Live ↗](https://password-manager-eight-lovat.vercel.app)
+Full-stack cybersecurity app with k-Anonymity API, Argon2 hashing, Redis caching, and JWT auth for stateless API protection.
+`Python` `FastAPI` `Next.js` `TypeScript` `Redis`
 
 ---
 
-## 🎯 Featured Projects
-
-### 🔐 [Password Security Assessment Tool](https://github.com/SwayamDani/passwordManager)
-Full-stack cybersecurity application with k-Anonymity API integration, Argon2 hashing, Redis caching, and JWT authentication.
-
-**Tech Stack:** `Python` `FastAPI` `Next.js` `React` `TypeScript` `Redis` `JWT` `Argon2`
-
-[![Live Demo](https://img.shields.io/badge/Live_Demo-00D9FF?style=for-the-badge&logo=vercel&logoColor=white)](https://password-manager-eight-lovat.vercel.app)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SwayamDani/passwordManager)
+**[Political Roadmap Generator](https://github.com/SwayamDani/Election-analysis-and-prediction)** — AI campaign strategy generator producing 18-slide roadmaps using real-time intelligence. Parallel scraping across 10 categories, LLaMA 3.1-8B analysis, consultant-grade output in 2–3 minutes.
+`Python` `FastAPI` `Next.js` `LLaMA 3.1` `Ollama`
 
 ---
 
-### 🕷️ [Crawlit - Web Crawler](https://github.com/SwayamDani/crawlit)
-High-performance asynchronous web crawler achieving **70% latency reduction** for large-scale data extraction.
-
-**Tech Stack:** `Python` `Asyncio` `BeautifulSoup` `SQLite`
-
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SwayamDani/crawlit)
+**[UniRideShare](https://github.com/SwayamDani/unirideshare)** · [Live ↗](https://unirideshare.com)
+Real-time college rideshare platform with geolocation, secure Firebase auth, dynamic route filtering, and in-app chat.
+`Next.js` `Firebase` `Firestore` `Google Maps API`
 
 ---
 
-### 🚗 [UniRideShare](https://github.com/SwayamDani/unirideshare)
-University-focused rideshare platform with Firebase backend and Google Maps integration.
+**[Crawlit](https://github.com/SwayamDani/crawlit)** — Modular async web crawler with login support, deduplication, link graph generation, and 70% latency reduction over sync baseline.
+`Python` `Asyncio` `SQLite` `BeautifulSoup`
 
-**Tech Stack:** `Next.js` `Firebase` `Firestore` `Google Maps API`
+<br/>
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-00D9FF?style=for-the-badge&logo=vercel&logoColor=white)](https://unirideshare.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SwayamDani/unirideshare)
+## Experience
 
----
+**AI/ML Intern · HandsInTech** `2025 – Present`
+Built a proprietary political strategy generator end-to-end: LoRA-adapted LLaMA 3.1-8B, RAG pipeline, FastAPI backend, SQLite analytics, and parallel web scraping across 10 intelligence categories.
 
-### 🎨 [StyleAI - AI Fashion Assistant](https://github.com/SwayamDani/outfit_creator)
-AI-powered personal fashion assistant using OpenAI and DALL-E integration.
+**Marketing Operations Intern · BCOE, UC Riverside** `Jul – Sep 2025`
+Optimized Monday.com workflows and built cross-functional dashboards; 30% efficiency gain.
 
-**Tech Stack:** `React.js` `Node.js` `Firebase` `OpenAI API` `DALL-E`
+**Engineering Ambassador · BCOE, UC Riverside** `Apr 2024 – Jun 2025`
+Represented the College of Engineering at recruitment events, contributing to a 15% increase in program applications.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-00D9FF?style=for-the-badge&logo=vercel&logoColor=white)](https://outfit-creator-one.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SwayamDani/outfit_creator)
+<br/>
 
----
-
-### 🗳️ [Political Roadmap Generator](https://github.com/SwayamDani/Election-analysis-and-prediction)
-AI-powered political campaign strategy generator using **LLaMA 3.1-8B** and RAG architecture. Generates consultant-grade strategies in 2-3 minutes.
-
-**Tech Stack:** `Python` `FastAPI` `Next.js` `Ollama` `LLaMA 3.1` `SQLite` `Web Scraping`
-
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/SwayamDani/Election-analysis-and-prediction)
-
----
-
-## 🏆 Achievements & Highlights
-
-- 🥇 **15+ Projects** completed across various domains
-- 💼 **3 Professional Internships** in AI/ML and Engineering
-- 🎓 **Engineering Ambassador** representing BCOE at UC Riverside
-- 🏅 **5+ Hackathons** participated with innovative solutions
-- 📊 **3.65/4.0 GPA** at UC San Diego
-- 🚀 **70% latency reduction** achieved in web crawler project
-
----
-
-## 📫 Let's Connect!
-
-I'm always open to interesting conversations and collaboration opportunities!
-
-- 💼 LinkedIn: [linkedin.com/in/swayam-dani-554091299](https://www.linkedin.com/in/swayam-dani-554091299)
-- 🌐 Portfolio: [swayamdani.com](https://swayamdani.com)
-- 📧 Email: [swayamdani@swayamdani.com](mailto:swayamdani@swayamdani.com)
-- 💻 GitHub: [github.com/SwayamDani](https://github.com/SwayamDani)
-
----
-
-<div align="center">
-  
-### 💭 *"Building the future, one line of code at a time."*
-
-![Visitor Count](https://komarev.com/ghpvc/?username=SwayamDani&color=00D9FF&style=for-the-badge&label=PROFILE+VIEWS)
-
-![GitHub followers](https://img.shields.io/github/followers/SwayamDani?style=for-the-badge&label=Followers&color=00D9FF)
-![GitHub stars](https://img.shields.io/github/stars/SwayamDani?style=for-the-badge&label=Total%20Stars&color=FFD700)
-
-</div>
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0a0f1e&height=100&section=footer" />
