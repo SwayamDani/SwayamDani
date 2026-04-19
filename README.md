@@ -1,24 +1,18 @@
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0a0f1e,100:0d2040&height=220&section=header&text=Swayam%20Dani&fontColor=ffffff&fontSize=68&fontAlignY=40&desc=AI%2FML%20Engineer%20%C2%B7%20Full%20Stack%20Developer%20%C2%B7%20CS%20%40%20UCSD&descColor=64ffda&descSize=16&descAlignY=60&animation=fadeIn" />
-
 <div align="center">
 
-<br/>
-
-![Available](https://img.shields.io/badge/%E2%97%8F%20Available%20for%20opportunities-0f172a?style=flat-square&logoColor=64ffda)
-
-<br/>
+![header](public/assets/readme/header.svg)
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-ffffff?style=flat-square&logo=vercel&logoColor=0f172a)](https://swayamdani.com)&nbsp;[![LinkedIn](https://img.shields.io/badge/LinkedIn-ffffff?style=flat-square&logo=linkedin&logoColor=0f172a)](https://www.linkedin.com/in/swayam-dani-554091299)&nbsp;[![Email](https://img.shields.io/badge/Email-ffffff?style=flat-square&logo=gmail&logoColor=0f172a)](mailto:sdani025@ucsd.edu)&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-ffffff?style=flat-square&logo=github&logoColor=0f172a)](https://github.com/SwayamDani)
 
-<br/>
-
 </div>
+
+<br/>
 
 CS student at **UC San Diego** (3.65 GPA) with coursework in Algorithms, Systems Programming, Cybersecurity, Databases, and Ethics in Tech. Currently an AI/ML Intern at **HandsInTech**, where I solely built a proprietary political strategy generator using LoRA-adapted LLaMA 3.1-8B and RAG — from data pipeline to production API. Most interested in the intersection of AI systems and engineering rigor: building infrastructure that makes models actually useful, and shipping software that combines technical depth with real business value.
 
 ---
 
-## ⚡ Currently Building
+## Currently Building
 
 <table>
 <tr>
@@ -49,7 +43,7 @@ Privacy-first federated AI workspace. Local LLM nodes coordinated through federa
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 <div align="center">
 
@@ -65,7 +59,7 @@ Privacy-first federated AI workspace. Local LLM nodes coordinated through federa
 
 ---
 
-## 📁 Projects
+## Projects
 
 <table>
 <tr>
@@ -112,27 +106,29 @@ Modular async web crawler with login support, deduplication, link graph generati
 
 ---
 
-## 💼 Experience
+## Experience
 
 <table>
 <tr>
-<td width="60%" valign="top">
+<td width="55%" valign="top">
 <b>AI/ML Intern</b> · HandsInTech<br/>
-<sup>2025 – Present</sup>
-<p>End-to-end build of a proprietary political strategy generator: LoRA-adapted LLaMA 3.1-8B, RAG pipeline, FastAPI backend, SQLite analytics, parallel scraping across 10 intelligence categories.</p>
+<sup>2025 – Present</sup><br/><br/>
+End-to-end build of a proprietary political strategy generator: LoRA-adapted LLaMA 3.1-8B, RAG pipeline, FastAPI backend, SQLite analytics, and parallel scraping across 10 intelligence categories.
 </td>
-<td width="40%" valign="top">
+<td width="45%" valign="top">
 <b>Marketing Operations Intern</b> · BCOE, UC Riverside<br/>
-<sup>Jul – Sep 2025</sup>
-<p>Optimized Monday.com workflows and built cross-functional dashboards; 30% efficiency gain.</p>
+<sup>Jul – Sep 2025</sup><br/><br/>
+Optimized Monday.com workflows and built cross-functional dashboards; 30% efficiency gain across the team.
 </td>
 </tr>
 <tr>
 <td colspan="2" valign="top">
-<b>Engineering Ambassador</b> · BCOE, UC Riverside &nbsp; <sup>Apr 2024 – Jun 2025</sup>
-<p>Represented the College of Engineering at recruitment and outreach events. Contributed to a 15% increase in program applications.</p>
+<b>Engineering Ambassador</b> · BCOE, UC Riverside &nbsp; <sup>Apr 2024 – Jun 2025</sup><br/><br/>
+Represented the College of Engineering at recruitment and outreach events. Contributed to a 15% increase in program applications.
 </td>
 </tr>
 </table>
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d2040,100:0a0f1e&height=120&section=footer" />
+<br/>
+
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0d2040,100:0a0f1e&height=100&section=footer"/>

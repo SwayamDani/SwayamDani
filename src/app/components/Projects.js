@@ -24,7 +24,7 @@ const PROJECTS = [
       demoUrl: null,
       screenshot: null,
       tech: ['Python', 'FastAPI', 'Ollama', 'RAG', 'MCP'],
-      github: 'https://github.com/SwayamDani/Swarm',
+      github: null,
       featured: true,
     },
     {
