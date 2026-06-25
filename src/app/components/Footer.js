@@ -63,7 +63,7 @@ export default function Footer() {
               <FiGithub size={18} />
             </a>
             <a
-              href="mailto:sdani025@ucsd.edu"
+              href="mailto:sdani@ucsd.edu"
               aria-label="Email"
               className="text-slate-400 hover:text-[#64ffda] transition-colors duration-200"
             >

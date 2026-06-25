@@ -320,10 +320,10 @@ export default function Hero() {
           </a>
           <span className="w-px h-5 bg-slate-300 dark:bg-slate-700 mx-1" />
           <a
-            href="mailto:sdani025@ucsd.edu"
+            href="mailto:sdani@ucsd.edu"
             className="text-slate-400 dark:text-slate-500 font-mono text-sm hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
           >
-            sdani025@ucsd.edu
+            sdani@ucsd.edu
           </a>
         </motion.div>
       </div>

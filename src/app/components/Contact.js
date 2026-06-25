@@ -77,7 +77,7 @@ export default function Contact() {
             viewport={{ once: true }}
           >
             {[
-              { Icon: FiMail,    label: 'Email',    value: 'sdani025@ucsd.edu',  href: 'mailto:sdani025@ucsd.edu' },
+              { Icon: FiMail,    label: 'Email',    value: 'sdani@ucsd.edu',  href: 'mailto:sdani@ucsd.edu' },
               { Icon: FiMapPin,  label: 'Location', value: 'San Diego, CA',      href: null },
             ].map(({ Icon, label, value, href }) => (
               <div key={label} className="flex items-start gap-4">

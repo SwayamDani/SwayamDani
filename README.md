@@ -2,7 +2,7 @@
 
 ![header](public/assets/readme/header.svg)
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-ffffff?style=flat-square&logo=vercel&logoColor=0f172a)](https://swayamdani.com)&nbsp;[![LinkedIn](https://img.shields.io/badge/LinkedIn-ffffff?style=flat-square&logo=linkedin&logoColor=0f172a)](https://www.linkedin.com/in/swayam-dani-554091299)&nbsp;[![Email](https://img.shields.io/badge/Email-ffffff?style=flat-square&logo=gmail&logoColor=0f172a)](mailto:sdani025@ucsd.edu)&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-ffffff?style=flat-square&logo=github&logoColor=0f172a)](https://github.com/SwayamDani)
+[![Portfolio](https://img.shields.io/badge/Portfolio-ffffff?style=flat-square&logo=vercel&logoColor=0f172a)](https://swayamdani.com)&nbsp;[![LinkedIn](https://img.shields.io/badge/LinkedIn-ffffff?style=flat-square&logo=linkedin&logoColor=0f172a)](https://www.linkedin.com/in/swayam-dani-554091299)&nbsp;[![Email](https://img.shields.io/badge/Email-ffffff?style=flat-square&logo=gmail&logoColor=0f172a)](mailto:sdani@ucsd.edu)&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-ffffff?style=flat-square&logo=github&logoColor=0f172a)](https://github.com/SwayamDani)
 
 </div>
 
