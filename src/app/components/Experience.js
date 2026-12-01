@@ -27,7 +27,7 @@ export default function Experience() {
       id: 2,
       role: 'Marketing Operations Intern',
       company: 'BCOE, UC Riverside',
-      location: 'Riverside, CA',
+      location: 'Remote',
       duration: 'Jul 2025 – Sep 2025',
       description: 'Audited and redesigned Monday.com workflows to streamline project management.',
       responsibilities: [
