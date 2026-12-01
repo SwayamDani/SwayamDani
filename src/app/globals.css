@@ -1,218 +1,269 @@
 @import "tailwindcss";
 
-/* Dark mode via .dark class on <html> */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─── Design Tokens ──────────────────────────────────────────────────── */
 @theme {
-  --font-sans: 'Inter', sans-serif;
-  --font-display: 'Space Grotesk', sans-serif;
+  --font-sans: "Switzer", system-ui, sans-serif;
+  --font-display: "Switzer", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Primary accent — electric teal. Use sparingly, not on every element. */
-  --color-accent: #64ffda;
-  --color-accent-muted: rgb(100 255 218 / 0.08);
-  --color-accent-dim:   rgb(100 255 218 / 0.18);
-
-  /* Keep existing green scale */
-  --color-green-50:  #f0fdf4;
-  --color-green-100: #dcfce7;
-  --color-green-200: #bbf7d0;
-  --color-green-300: #86efac;
-  --color-green-400: #4ade80;
-  --color-green-500: #12D640;
-  --color-green-600: #16a34a;
-  --color-green-700: #15803d;
-  --color-green-800: #166534;
-  --color-green-900: #14532d;
+  --color-fg: #121212;
+  --color-fg-muted: #5c5c5c;
+  --color-bg: #f8f7f4;
+  --color-bg-elevated: #ffffff;
+  --color-line: rgba(18, 18, 18, 0.1);
+  --color-accent: #1d4ed8;
 }
 
-/* ─── Base ───────────────────────────────────────────────────────────── */
 @layer base {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   body {
-    @apply font-sans text-gray-900 bg-white dark:bg-[#0a0f1e] dark:text-slate-300;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: "Switzer", system-ui, sans-serif;
+    background: #f8f7f4;
+    color: #121212;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.dark body,
+  .dark body {
+    background: #0c0c0d;
+    color: #ececec;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display), 'Space Grotesk', sans-serif;
-    @apply font-bold;
+    font-family: "Switzer", system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.03em;
   }
 
   ::selection {
-    background-color: #64ffda;
-    color: #0a0f1e;
-  }
-
-  .dark ::selection {
-    background-color: #64ffda;
-    color: #0a0f1e;
+    background: #1d4ed8;
+    color: #fff;
   }
 }
 
-/* ─── Section Backgrounds (alternating rhythm) ───────────────────────── */
-.section-base {
-  @apply bg-white dark:bg-[#0a0f1e];
+.hub-shell {
+  width: min(1080px, calc(100% - 2.5rem));
+  margin-inline: auto;
 }
 
-.section-alt {
-  @apply bg-slate-50 dark:bg-[#0d1117];
+.section-pad {
+  padding-block: clamp(5rem, 11vw, 8.5rem);
 }
 
-/* ─── Marquee (Skills scroller) ──────────────────────────────────────── */
-@keyframes marquee {
+.kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+}
+
+.dark .kicker {
+  color: #93b4ff;
+}
+
+.headline {
+  font-size: clamp(2.6rem, 6.8vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.subhead {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+.body-lg {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: #5c5c5c;
+}
+
+.dark .body-lg {
+  color: #a3a3a3;
+}
+
+.rule {
+  height: 1px;
+  background: rgba(18, 18, 18, 0.1);
+}
+
+.dark .rule {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.15rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-solid {
+  background: #121212;
+  color: #f8f7f4;
+}
+
+.dark .btn-solid {
+  background: #ececec;
+  color: #0c0c0d;
+}
+
+.btn-solid:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+.btn-ghost {
+  border: 1px solid rgba(18, 18, 18, 0.14);
+  color: #121212;
+}
+
+.dark .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #ececec;
+}
+
+.btn-ghost:hover {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.dark .btn-ghost:hover {
+  border-color: #93b4ff;
+  color: #93b4ff;
+}
+
+.link-quiet {
+  color: #5c5c5c;
+  transition: color 0.15s ease;
+}
+
+.link-quiet:hover {
+  color: #121212;
+}
+
+.dark .link-quiet {
+  color: #a3a3a3;
+}
+
+.dark .link-quiet:hover {
+  color: #ececec;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid rgba(18, 18, 18, 0.08);
+  border-radius: 1.25rem;
+}
+
+.dark .panel {
+  background: #141416;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@keyframes marquee-run {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to { transform: translateX(-50%); }
 }
 
-.animate-marquee {
-  animation: marquee 40s linear infinite;
-  width: max-content;
+.marquee-track {
   display: flex;
-  will-change: transform;
+  width: max-content;
+  animation: marquee-run 32s linear infinite;
 }
 
-.animate-marquee:hover {
+.marquee-track:hover {
   animation-play-state: paused;
 }
 
-/* ─── Accent glow (sparingly on key interactive elements) ────────────── */
-.accent-glow {
-  box-shadow: 0 0 20px rgb(100 255 218 / 0.25);
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
 }
 
-.accent-glow:hover {
-  box-shadow: 0 0 30px rgb(100 255 218 / 0.4);
+.project-link {
+  display: grid;
+  gap: 1.25rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(18, 18, 18, 0.1);
+  transition: opacity 0.35s ease;
 }
 
-/* ─── Scrollbar ──────────────────────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
+.dark .project-link {
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
+.project-link:hover {
+  opacity: 1;
 }
 
-.dark ::-webkit-scrollbar-track {
-  background: #0d1117;
+@media (prefers-reduced-motion: no-preference) {
+  .project-link {
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
+html.has-cross,
+html.has-cross * {
+  cursor: none;
+}
+
+html.has-cross input,
+html.has-cross textarea,
+html.has-cross select,
+html.has-cross [contenteditable='true'] {
+  cursor: auto;
+}
+
+html {
+  scroll-behavior: auto !important;
+}
+
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-thumb {
-  background: #64ffda;
-  border-radius: 3px;
+  background: rgba(18, 18, 18, 0.2);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #4de8c4;
-}
-
-/* ─── Focus ──────────────────────────────────────────────────────────── */
 *:focus-visible {
-  outline: 2px solid #64ffda;
+  outline: 2px solid #1d4ed8;
   outline-offset: 3px;
 }
 
-/* ─── Theme-switch transition (scoped to color props only to avoid      */
-/*     conflicting with Framer Motion transform/opacity animations) ───── */
-*, *::before, *::after {
-  transition-property: color, background-color, border-color;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 350ms;
-}
-
-/* ─── Markdown (blog) ────────────────────────────────────────────────── */
-.markdown-content {
-  @apply text-gray-900 dark:text-gray-100 leading-relaxed;
-}
-
-.markdown-content h1 {
-  @apply text-4xl font-bold mt-10 mb-6 pb-2 border-b border-gray-200 dark:border-gray-700;
-  color: #64ffda;
-}
-
-.markdown-content h2 {
-  @apply text-3xl font-bold mt-12 mb-6 text-gray-800 dark:text-gray-200 pb-2 border-b border-gray-200 dark:border-gray-700;
-}
-
-.markdown-content h3 {
-  @apply text-2xl font-bold mt-8 mb-4 text-gray-800 dark:text-gray-200;
-}
-
-.markdown-content h4 {
-  @apply text-xl font-bold mt-6 mb-4 text-gray-800 dark:text-gray-200;
-}
-
-.markdown-content p {
-  @apply mb-6 text-lg leading-relaxed;
-}
-
-.markdown-content ul, .markdown-content ol {
-  @apply mb-8 pl-6 space-y-3;
-}
-
-.markdown-content ul {
-  @apply list-disc;
-}
-
-.markdown-content ol {
-  @apply list-decimal;
-}
-
-.markdown-content li {
-  @apply text-lg leading-relaxed;
-}
-
-.markdown-content li p {
-  @apply mb-2;
-}
-
-.markdown-content blockquote {
-  border-left: 4px solid #64ffda;
-  @apply pl-6 italic my-8 py-2 text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800 rounded-r-lg;
-}
-
+.markdown-content p { margin-bottom: 1.25rem; line-height: 1.7; }
+.markdown-content ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1.25rem; }
 .markdown-content code {
-  @apply bg-gray-100 dark:bg-gray-800 text-red-500 dark:text-red-400 px-2 py-1 rounded text-sm font-mono;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875em;
+  background: rgba(29, 78, 216, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
 }
 
-.markdown-content pre {
-  @apply bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto my-6;
+.work-reel {
+  width: max-content;
+  animation: none;
 }
 
-/* ─── Float animation (used in Experience) ───────────────────────────── */
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%   { transform: translateY(0px); }
-  50%  { transform: translateY(-8px); }
-  100% { transform: translateY(0px); }
-}
-
-/* ─── Underline reveal (nav active indicator) ────────────────────────── */
-.nav-underline {
-  position: relative;
-}
-
-.nav-underline::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: #64ffda;
-  border-radius: 1px;
-  transform: scaleX(0);
-  transition: transform 0.2s ease;
-}
-
-.nav-underline:hover::after,
-.nav-underline.active::after {
-  transform: scaleX(1);
+.work-reel-bar {
+  transform-origin: left center;
 }

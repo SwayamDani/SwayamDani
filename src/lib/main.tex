@@ -1,9 +1,12 @@
-\documentclass[10.5pt]{article}
+\documentclass[11 pt]{article}
 \usepackage[a4paper,top=0.4in,bottom=0.4in,left=0.45in,right=0.45in]{geometry}
 \usepackage{enumitem}
 \usepackage{hyperref}
 \usepackage{titlesec}
 \usepackage{parskip}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+% \renewcommand{\familydefault}{\sfdefault}
 
 \titleformat{\section}{\normalsize\bfseries}{}{0em}{}[\titlerule]
 \titlespacing{\section}{0pt}{5pt}{3pt}
@@ -14,7 +17,7 @@
 \setlength{\parindent}{0pt}
 
 \newcommand{\blist}{\begin{itemize}[leftmargin=*,noitemsep,topsep=1pt,parsep=0pt,itemsep=1pt]}
-\newcommand{\elist}{\end{itemize}\vspace{3pt}}
+\newcommand{\elist}{\end{itemize}\vspace{7pt}}
 
 \begin{document}
 
@@ -24,16 +27,16 @@
     \small
     341-224-3555 $|$
     \href{mailto:sdani@ucsd.edu}{sdani@ucsd.edu} $|$
-    \href{https://www.linkedin.com/in/swayam-dani}{LinkedIn} $|$
-    \href{https://github.com/swayamdani}{GitHub} $|$
-    \href{https://www.swayamdani.com}{swayamdani.com}
+    \href{https://www.linkedin.com/in/swayam-dani}{\textcolor{blue}{LinkedIn}} $|$
+    \href{https://github.com/swayamdani}{\textcolor{blue}{GitHub}} $|$
+    \href{https://www.swayamdani.com}{\textcolor{blue}{swayamdani.com}}
 \end{center}
 \vspace{-4pt}
 
 % Education
 \section*{Education}
 \textbf{University of California, San Diego} \hfill San Diego, CA \\
-\textit{Bachelors of Science in Computer Science} \hfill \textit{Expected June 2027} \\[-2pt]
+\textit{Bachelor of Science in Computer Science GPA: 3.65} \hfill \textit{Expected June 2027} \\[-2pt]
 \small \textbf{Coursework:} Algorithms, Data Structures, Systems Programming, Probability \& Statistics, Databases, Cybersecurity
  
 
@@ -42,9 +45,9 @@
 \small
 \textbf{Languages:} Python, C++, Java, JavaScript, TypeScript, SQL \\[-1pt]
 \textbf{Quant / Data:} NumPy, pandas, scikit-learn, PyTorch, Hugging Face, sentence-transformers, pgvector, TimescaleDB \\[-1pt]
-\textbf{Systems \& Backend:} FastAPI, Asyncio, PostgreSQL, Redis, Docker, Railway, REST APIs, JWT, Argon2 \\[-1pt]
-\textbf{Tools \& Workflow:} Git, GCP, Streamlit, Next.js, React, cross-functional collaboration, technical documentation \\
-\textbf{Software:} Office 365, Figma, Jira, Adobe Suite 
+\textbf{Systems \& Backend:} Linux (Fedora, Ubuntu), Valgrind, GDB, AWS, CMake, FastAPI, Asyncio, PostgreSQL, Redis, Docker, Railway, REST APIs, JWT, Argon2 \\[-1pt]
+% \textbf{Tools \& Workflow:} Git, GCP, Streamlit, Next.js, React, cross-functional collaboration, technical documentation \\
+% \textbf{Software:} Office 365, Figma, Jira, Adobe Suite 
 
 % Projects
 \section*{Relevant Experience}
@@ -52,53 +55,59 @@
 
 \textbf{HandsInTech --- AI/ML Intern} \hfill \textit{June 2025 -- September 2025}
 \blist
-    \item Architected a political intelligence engine using LoRA-adapted LLaMA 3.1-8B with RAG; collaborated with a cross-functional team to integrate real-time crawled data, election datasets, and document intelligence pipelines.
-    \item Delivered weekly technical updates to stakeholders; proactively documented system design decisions and adapted the architecture based on team feedback in a fast-moving research environment.
+    \item Architected a political intelligence engine on LLaMA 3.1-8B, fine-tuning via LoRA adapters on domain-specific datasets to shift the model's output distribution toward political analysis; built multi-source RAG retrieval layer combining real-time crawled data, regional election datasets, and document corpora to ground outputs in verifiable evidence.
+    \item Containerized and deployed the full inference stack on AWS ECS Fargate; engineered the async data pipeline handling real-time crawled content and election datasets feeding the RAG retrieval layer.
+    \item Optimized inference pipeline latency through async request batching and caching layers; monitored system performance under concurrent load to ensure reliable sub-second response times for real-time query serving.
 \elist
 
-\textbf{AlphaLens --- Quantitative Signal Research Platform --- Developer} \hfill \textit{February 2026 -- Present} \\ \textit{Python, FastAPI, TimescaleDB, pgvector}
+\textbf{AlphaLens --- Quantitative Signal Research Platform --- Developer} \hfill \textit February 2026 - April 2026 \\ 
 \blist
     \item Built an end-to-end quant research pipeline: async news crawler $\rightarrow$ semantic embedding (sentence-transformers + pgvector IVFFlat) $\rightarrow$ signal generation $\rightarrow$ real-time Telegram alerts for a 50-stock universe.
     \item Engineered NLP-driven alpha features from financial news; tracked information coefficient (IC) and signal decay to evaluate signal quality and persistence across the Nifty50.
     \item Architected a multi-service system (crawler, AI-worker, notifier, API) coordinated via PostgreSQL; deployed on Railway with TimescaleDB for time-series signal storage and backtesting.
-    \item Independently scoped and executed the full research-to-production cycle --- from signal ideation and feature engineering to deployment and monitoring --- adapting quickly as data characteristics shifted.
+    \item Independently scoped and executed the full research-to-production cycle, from signal ideation and feature engineering through deployment and live monitoring, adapting quickly as data characteristics shifted.
 \elist
 
-\textbf{Swarm --- Federated AI Workspace  --- Team Lead/Developer} \hfill \textit{March 2026} \\ \hfill \textit{Python, FastAPI, Ollama, RAG, MCP} \hfill \textit{\small Qualcomm Multiverse Hackathon}
+
+\textbf{Swarm --- Federated AI Workspace  --- Founder \& Sole Developer} \hfill \textit{March 2026 - Present} \\ 
 \blist
-    \item Collaborated with a teammate under tight deadlines to design and ship a privacy-first federated inference system: local LLM nodes orchestrated by a coordinator agent routing queries via federated RAG with no data leaving the local network.
-    \item Owned the backend MCP integrations (Gmail, Calendar, Slack, GitHub, Notion) enabling cross-source personal data queries with zero-egress guarantees; coordinated system interfaces with teammate's Next.js frontend.
-    \item Designed relay server architecture on Railway for peer discovery and session routing without centralizing user data; adapted the architecture mid-hackathon in response to latency constraints discovered during testing.
+    \item Designing, building, and deploying a privacy-first federated AI workspace end-to-end, orchestrating local LLM nodes with coordinator-based query routing and federated RAG while ensuring sensitive data remains in local environments.
+    \item Implementing backend integrations via MCP for Gmail, Calendar, Slack, GitHub, and Notion, enabling unified cross-source retrieval, context aggregation, and secure personal knowledge querying.
+    \item Engineering relay server infrastructure on Railway for peer discovery, session routing, and low-latency coordination, iterating architecture based on live performance testing and reliability constraints.
+    \item Developing the platform using Python and Rust services with a Next.js/TypeScript web application, and planning Flutter-based mobile app development to extend privacy-preserving local AI workflows across devices.
 \elist
 
-\textbf{Political Intelligence Engine --- LoRA-Adapted LLM + RAG --- Python Developer} \hfill \textit{June 2025 - September 2025} \\ \hfill \textit{Python, FastAPI, LLaMA 3.1}
+
+\textbf{Casino Game Suite --- CLI based casino game  --- Developer} \hfill \textit{April 2024 - June 2024} \\ 
 \blist
-    \item Architected a domain-specific intelligence engine fine-tuned via LoRA on LLaMA 3.1-8B with real-time crawled data, regional election datasets, and multi-source document pipelines; presented findings and design decisions to senior stakeholders weekly.
-    \item Built async FastAPI backend supporting session-aware inference, structured analytics logging, and multi-source correlation; documented system architecture and API contracts for team-wide use.
+    \item Built a multi-game casino simulation in C++ implementing Poker, Roulette, Blackjack, and Slots using object-oriented design with inheritance, encapsulation, and polymorphism across modular game classes.
+    \item Implemented file handling for persistent player state and session tracking; designed an RNG system calibrated to match real casino probability distributions.
+    \item Achieved full test coverage via Google Test (GTEST) suite; used Valgrind for memory leak detection and profiling, and CMake for build configuration and dependency management.
+    \item Engineered a betting engine with configurable house edge parameters and pot odds simulation; modeled probability distributions for each game variant to ensure statistically accurate outcomes at scale.
 \elist
 
-\textbf{Crawlit --- Async Web Crawling Framework  --- Developer} \hfill \textit{May 2025 - June 2025} \\ \hfill \textit{Python, Asyncio, SQLite}
+% \textbf{Password Security Assessment Platform  --- Developer} \hfill \textit{March 2025 - May 2025} \\ \
+% \blist
+%     \item Full-stack security tool evaluating breach exposure via k-Anonymity APIs; implemented Argon2 hashing, Redis caching, and JWT stateless auth with real-time analytics dashboards.
+%     \item Designed system to be extensible and well-documented for future contributors; applied security best practices validated through structured code review.
+% \elist
+
+\textbf{Crawlit — Async Web Crawling Framework — Developer} \hfill \textit{May 2025 - June 2025} \\
 \blist
-    \item Designed a production-grade async crawling library with authenticated sessions, adaptive rate limiting, fault tolerance, and resumable crawl state persistence via SQLite.
-    \item Maintained public documentation and a structured issue tracker; resolved a 31-issue audit through iterative testing and peer review, improving reliability and code quality across the library.
+    \item Built and published a modular async Python web crawling library to PyPI, architected for production use with login support, configurable crawl depth, link deduplication, and fault-tolerant error handling.
+    \item Achieved 70\% latency reduction through a fully asynchronous pipeline built on Python asyncio, enabling high-throughput concurrent page fetching without thread overhead.
 \elist
 
-\textbf{Password Security Assessment Platform  --- Developer} \hfill \textit{March 2025 - May 2025} \\ \hfill \textit{Python, FastAPI, React, Redis}
-\blist
-    \item Full-stack security tool evaluating breach exposure via k-Anonymity APIs; implemented Argon2 hashing, Redis caching, and JWT stateless auth with real-time analytics dashboards.
-    \item Designed system to be extensible and well-documented for future contributors; applied security best practices validated through structured code review.
-\elist
+% \section*{Other Experience}
+% \small
+% \textbf{Marketing Operations Intern} --- BCOE, UC Riverside \hfill \textit{Jul 2025 -- Sep 2025}
+% \blist
+%     \item Redesigned Monday.com workflows and cross-team dashboards to improve execution visibility; produced standardized templates adopted across multiple concurrent initiatives.
+% \elist
 
-\section*{Other Experience}
-\small
-\textbf{Marketing Operations Intern} --- BCOE, UC Riverside \hfill \textit{Jul 2025 -- Sep 2025}
-\blist
-    \item Redesigned Monday.com workflows and cross-team dashboards to improve execution visibility; produced standardized templates adopted across multiple concurrent initiatives.
-\elist
-
-\textbf{Engineering Ambassador} --- BCOE, UC Riverside \hfill \textit{Apr 2024 -- Jun 2025}
-\blist
-    \item Represented the College of Engineering at outreach events; collaborated with student teams on event planning, communications, and digital engagement campaigns.
-\elist
+% \textbf{Engineering Ambassador} --- BCOE, UC Riverside \hfill \textit{Apr 2024 -- Jun 2025}
+% \blist
+%     \item Represented the College of Engineering at outreach events; collaborated with student teams on event planning, communications, and digital engagement campaigns.
+% \elist
 
 \end{document}

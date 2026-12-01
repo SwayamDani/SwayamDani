@@ -1,82 +1,102 @@
 'use client'
-import React from 'react';
-import { FiLinkedin, FiGithub, FiMail } from 'react-icons/fi';
+import React from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { FiLinkedin, FiGithub, FiMail, FiArrowUpRight } from 'react-icons/fi'
+import { ECOSYSTEM_NODES, SITES } from '@/lib/sites'
+import { Reveal, Stagger, StaggerItem, easeOut } from './motion/Reveal'
 
 const quickLinks = [
-  { label: 'About',      href: '/#about' },
-  { label: 'Projects',   href: '/#projects' },
+  { label: 'Work', href: '/#work' },
+  { label: 'About', href: '/#about' },
   { label: 'Experience', href: '/#experience' },
-  { label: 'Contact',    href: '/#contact' },
-  { label: 'Resume',     href: '/resume' },
-];
+  { label: 'Contact', href: '/#contact' },
+  { label: 'Resume', href: '/resume' },
+]
 
 export default function Footer() {
+  const reduce = useReducedMotion()
+
   return (
-    <footer className="bg-slate-50 dark:bg-[#0d1117] border-t border-slate-200 dark:border-slate-800/60">
-      <div className="container mx-auto px-6 lg:px-8 py-10">
-
-        {/* Quick links row */}
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-8">
-          {quickLinks.map(({ label, href }) => (
-            <a
-              key={label}
-              href={href}
-              className="text-xs font-mono text-slate-400 dark:text-slate-500 hover:text-[#64ffda] transition-colors duration-200"
-            >
-              {label}
-            </a>
-          ))}
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-
-          {/* Wordmark */}
-          <div>
-            <span className="font-display text-lg font-bold">
-              <span className="text-[#64ffda]">S</span>
-              <span className="text-gray-900 dark:text-white">D</span>
-              <span className="text-[#64ffda] text-xs align-super ml-0.5">.</span>
-            </span>
-            <p className="text-xs text-slate-400 dark:text-slate-600 mt-0.5 font-mono">
-              CS @ UCSD
+    <footer className="border-t border-black/8 dark:border-white/8">
+      <div className="hub-shell py-14">
+        <Stagger className="mb-12 grid gap-10 md:grid-cols-3" stagger={0.1}>
+          <StaggerItem>
+            <p className="mb-2 text-[15px] font-semibold tracking-tight">Swayam Dani</p>
+            <p className="max-w-xs text-sm leading-relaxed text-[#5c5c5c] dark:text-[#a3a3a3]">
+              Portfolio and case studies at {SITES.portfolio.host}.
             </p>
-          </div>
+          </StaggerItem>
 
-          {/* Social links */}
-          <div className="flex items-center gap-5">
-            <a
-              href="https://www.linkedin.com/in/swayam-dani-554091299"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-slate-400 hover:text-[#64ffda] transition-colors duration-200"
-            >
-              <FiLinkedin size={18} />
-            </a>
-            <a
-              href="https://github.com/SwayamDani"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="text-slate-400 hover:text-[#64ffda] transition-colors duration-200"
-            >
-              <FiGithub size={18} />
-            </a>
-            <a
-              href="mailto:sdani@ucsd.edu"
-              aria-label="Email"
-              className="text-slate-400 hover:text-[#64ffda] transition-colors duration-200"
-            >
-              <FiMail size={18} />
-            </a>
-          </div>
+          <StaggerItem>
+            <p className="mb-4 text-[12px] uppercase tracking-[0.08em] text-[#5c5c5c]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>
+              On this site
+            </p>
+            <div className="flex flex-col gap-2">
+              {quickLinks.map(({ label, href }, i) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  className="link-quiet w-fit text-sm"
+                  whileHover={reduce ? undefined : { x: 4 }}
+                  transition={{ delay: 0 }}
+                >
+                  {label}
+                </motion.a>
+              ))}
+            </div>
+          </StaggerItem>
 
-          {/* Copyright */}
-          <p className="text-xs text-slate-400 dark:text-slate-600 font-mono">
-            &copy; {new Date().getFullYear()} Swayam Dani
-          </p>
-        </div>
+          <StaggerItem>
+            <p className="mb-4 text-[12px] uppercase tracking-[0.08em] text-[#5c5c5c]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>
+              Sites
+            </p>
+            <div className="flex flex-col gap-2">
+              {ECOSYSTEM_NODES.map((node) => (
+                <motion.a
+                  key={node.id}
+                  href={node.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-quiet inline-flex w-fit items-center gap-1 text-sm"
+                  whileHover={reduce ? undefined : { x: 4 }}
+                >
+                  {node.label}
+                  <FiArrowUpRight size={12} />
+                  {node.comingSoon && <span className="text-[11px] opacity-60">soon</span>}
+                </motion.a>
+              ))}
+            </div>
+          </StaggerItem>
+        </Stagger>
+
+        <Reveal delay={0.1}>
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-black/10 pt-8 sm:flex-row sm:items-center dark:border-white/10">
+            <p className="text-xs text-[#5c5c5c] dark:text-[#a3a3a3]">
+              © {new Date().getFullYear()} Swayam Dani
+            </p>
+            <div className="flex items-center gap-4">
+              {[
+                { href: 'https://www.linkedin.com/in/swayam-dani-554091299', label: 'LinkedIn', Icon: FiLinkedin },
+                { href: 'https://github.com/SwayamDani', label: 'GitHub', Icon: FiGithub },
+                { href: 'mailto:sdani@ucsd.edu', label: 'Email', Icon: FiMail },
+              ].map(({ href, label, Icon }) => (
+                <motion.a
+                  key={label}
+                  href={href}
+                  target={href.startsWith('mailto') ? undefined : '_blank'}
+                  rel={href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+                  aria-label={label}
+                  className="link-quiet"
+                  whileHover={reduce ? undefined : { y: -3, scale: 1.12 }}
+                  transition={{ type: 'spring', stiffness: 400, damping: 16 }}
+                >
+                  <Icon size={16} />
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </footer>
-  );
+  )
 }

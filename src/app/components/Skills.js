@@ -1,6 +1,6 @@
 'use client'
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   TbBrain,
   TbCode,
@@ -10,18 +10,19 @@ import {
   TbChartLine,
   TbRobot,
   TbNetwork,
-} from 'react-icons/tb';
+} from 'react-icons/tb'
+import { Reveal, Stagger, StaggerItem, TiltCard, easeOut } from './motion/Reveal'
 
 const specialties = [
-  { name: 'AI/ML Engineering',       Icon: TbBrain },
-  { name: 'Full-Stack Development',  Icon: TbCode },
-  { name: 'Cybersecurity',           Icon: TbShieldCheck },
-  { name: 'Cloud Computing',         Icon: TbCloud },
-  { name: 'API Development',         Icon: TbApi },
-  { name: 'Data Analytics',          Icon: TbChartLine },
-  { name: 'LLM Fine-tuning',         Icon: TbRobot },
-  { name: 'RAG Architecture',        Icon: TbNetwork },
-];
+  { name: 'AI/ML Engineering', Icon: TbBrain },
+  { name: 'Full-Stack Development', Icon: TbCode },
+  { name: 'Cybersecurity', Icon: TbShieldCheck },
+  { name: 'Cloud Computing', Icon: TbCloud },
+  { name: 'API Development', Icon: TbApi },
+  { name: 'Data Analytics', Icon: TbChartLine },
+  { name: 'LLM Fine-tuning', Icon: TbRobot },
+  { name: 'RAG Architecture', Icon: TbNetwork },
+]
 
 const skillGroups = [
   {
@@ -48,113 +49,109 @@ const skillGroups = [
     category: 'Tools',
     skills: ['Agile', 'Async Programming', 'Data Visualization', 'Figma'],
   },
-];
+]
 
-// Flat list used for the marquee strip
-const allSkills = skillGroups.flatMap((g) => g.skills);
+const allSkills = skillGroups.flatMap((g) => g.skills)
 
 export default function Skills() {
+  const reduce = useReducedMotion()
+
   return (
-    <div className="py-32">
-      {/* Section header */}
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 mb-16">
-        <motion.p
-          className="text-[#64ffda] font-mono text-sm mb-3"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          viewport={{ once: true }}
-        >
-          03. skills
-        </motion.p>
-        <motion.h2
-          className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4"
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          Technical Toolkit
-        </motion.h2>
-        <motion.p
-          className="text-slate-500 dark:text-slate-400 max-w-xl"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          Technologies I work with across different domains.
-        </motion.p>
+    <div className="section-pad border-t border-black/8 dark:border-white/8">
+      <div className="hub-shell mb-12">
+        <Reveal>
+          <p className="kicker mb-4">Skills</p>
+          <h2 className="subhead mb-4">Technical toolkit</h2>
+          <p className="body-lg max-w-xl">
+            Languages, frameworks, and tools I use day to day.
+          </p>
+        </Reveal>
       </div>
 
-      {/* Skill categories grid */}
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          {skillGroups.map((group, gi) => (
-            <motion.div
-              key={gi}
-              className="p-6 bg-white dark:bg-[#0d1117] border border-slate-200 dark:border-slate-800/80 rounded-lg hover:border-[#64ffda]/40 transition-colors duration-300"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: gi * 0.06 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="text-xs font-mono font-semibold text-[#64ffda] uppercase tracking-widest mb-4">
-                {group.category}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill, si) => (
-                  <span
-                    key={si}
-                    className="px-3 py-1 text-sm font-medium bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 rounded-full hover:bg-[#64ffda]/10 hover:text-[#64ffda] dark:hover:text-[#64ffda] transition-colors duration-150"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        {/* Specialty area cards */}
-        <div>
-          <h3 className="text-sm font-mono text-slate-500 dark:text-slate-500 uppercase tracking-widest mb-8 text-center">
-            Specialized Areas
-          </h3>
-          <motion.div
-            className="grid grid-cols-2 sm:grid-cols-4 gap-4"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            {specialties.map(({ name, Icon }, i) => (
-              <motion.div
-                key={i}
-                className="group flex flex-col items-center gap-3 p-5 bg-white dark:bg-[#0d1117] border border-slate-200 dark:border-slate-800/80 rounded-lg hover:border-[#64ffda]/40 hover:bg-[#64ffda]/5 dark:hover:bg-[#64ffda]/5 transition-all duration-300 text-center cursor-default"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: i * 0.05 }}
-                viewport={{ once: true }}
+      {!reduce && (
+        <div className="mb-14 overflow-hidden border-y border-black/8 py-3 dark:border-white/8">
+          <div className="marquee-track gap-8">
+            {[...allSkills, ...allSkills].map((skill, i) => (
+              <span
+                key={`${skill}-${i}`}
+                className="inline-flex items-center gap-8 whitespace-nowrap text-sm text-[#5c5c5c] dark:text-[#a3a3a3]"
+                style={{ fontFamily: '"JetBrains Mono", monospace' }}
               >
-                <Icon
-                  size={28}
-                  className="text-slate-400 dark:text-slate-500 group-hover:text-[#64ffda] transition-colors duration-300"
-                />
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-200 leading-tight">
-                  {name}
-                </span>
-              </motion.div>
+                {skill}
+                <span className="text-[#1d4ed8] dark:text-[#93b4ff]">·</span>
+              </span>
             ))}
-          </motion.div>
+          </div>
         </div>
+      )}
+
+      <div className="hub-shell">
+        <Stagger className="mb-16 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
+          {skillGroups.map((group) => (
+            <StaggerItem key={group.category}>
+              <TiltCard className="h-full">
+                <motion.div
+                  className="panel h-full p-5"
+                  whileHover={reduce ? undefined : { y: -4 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+                >
+                  <h3
+                    className="mb-4 text-[11px] uppercase tracking-[0.1em] text-[#1d4ed8] dark:text-[#93b4ff]"
+                    style={{ fontFamily: '"JetBrains Mono", monospace' }}
+                  >
+                    {group.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill, si) => (
+                      <motion.span
+                        key={skill}
+                        className="rounded-full bg-black/[0.04] px-3 py-1 text-sm text-[#5c5c5c] dark:bg-white/[0.06] dark:text-[#a3a3a3]"
+                        whileHover={reduce ? undefined : { scale: 1.08, backgroundColor: 'rgba(29,78,216,0.12)' }}
+                        transition={{ type: 'spring', stiffness: 400, damping: 18, delay: 0 }}
+                        initial={reduce ? false : { opacity: 0, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        custom={si}
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
+              </TiltCard>
+            </StaggerItem>
+          ))}
+        </Stagger>
+
+        <Reveal>
+          <h3 className="mb-8 text-center text-sm uppercase tracking-[0.16em] text-[#5c5c5c]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>
+            Specialized areas
+          </h3>
+        </Reveal>
+        <Stagger className="grid grid-cols-2 gap-4 sm:grid-cols-4" stagger={0.06}>
+          {specialties.map(({ name, Icon }) => (
+            <StaggerItem key={name}>
+              <motion.div
+                className="panel flex flex-col items-center gap-3 p-5 text-center"
+                whileHover={
+                  reduce
+                    ? undefined
+                    : { y: -6, scale: 1.03, borderColor: 'rgba(29,78,216,0.35)' }
+                }
+                transition={{ type: 'spring', stiffness: 300, damping: 18 }}
+              >
+                <motion.span
+                  animate={reduce ? undefined : { y: [0, -3, 0] }}
+                  transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                >
+                  <Icon size={22} className="text-[#1d4ed8] dark:text-[#93b4ff]" />
+                </motion.span>
+                <span className="text-sm leading-tight text-[#5c5c5c] dark:text-[#a3a3a3]">{name}</span>
+              </motion.div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </div>
     </div>
-  );
+  )
 }

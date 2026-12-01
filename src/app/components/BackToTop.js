@@ -1,47 +1,37 @@
 'use client'
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiArrowUp } from 'react-icons/fi';
+import React, { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FiArrowUp } from 'react-icons/fi'
+import { getLenis } from '@/lib/motionFrame'
 
 export default function BackToTop() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener('scroll', toggleVisibility);
-
-    return () => window.removeEventListener('scroll', toggleVisibility);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
+    const toggleVisibility = () => setIsVisible(window.pageYOffset > 400)
+    window.addEventListener('scroll', toggleVisibility, { passive: true })
+    return () => window.removeEventListener('scroll', toggleVisibility)
+  }, [])
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0 }}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.2 }}
-          onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 p-3 bg-white dark:bg-[#0d1117] border border-[#64ffda]/60 text-[#64ffda] rounded-full shadow-lg hover:bg-[#64ffda]/10 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#64ffda] group"
+          onClick={() => {
+            const lenis = getLenis()
+            if (lenis) lenis.scrollTo(0)
+            else window.scrollTo({ top: 0, behavior: 'smooth' })
+          }}
+          className="fixed bottom-5 right-5 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#121212] shadow-sm dark:border-white/10 dark:bg-[#141416] dark:text-[#ececec]"
           aria-label="Back to top"
         >
-          <FiArrowUp size={18} />
+          <FiArrowUp size={16} />
         </motion.button>
       )}
     </AnimatePresence>
-  );
+  )
 }

@@ -1,83 +1,59 @@
 'use client'
-import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+
+import { useEffect, useState } from 'react'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 
 export default function Cursor() {
-  const [position, setPosition]     = useState({ x: 0, y: 0 });
-  const [hidden, setHidden]         = useState(true);
-  const [clicked, setClicked]       = useState(false);
-  const [hoveringLink, setHoveringLink] = useState(false);
+  const [on, setOn] = useState(false)
+  const [hot, setHot] = useState(false)
+  const x = useMotionValue(-40)
+  const y = useMotionValue(-40)
+  const sx = useSpring(x, { stiffness: 550, damping: 42, mass: 0.35 })
+  const sy = useSpring(y, { stiffness: 550, damping: 42, mass: 0.35 })
 
   useEffect(() => {
-    // Only show on desktop
-    if (window.innerWidth <= 768) return;
-    setHidden(false);
+    const fine = window.matchMedia('(pointer: fine)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!fine || reduce) return undefined
 
-    const onMove  = (e) => setPosition({ x: e.clientX, y: e.clientY });
-    const onDown  = () => setClicked(true);
-    const onUp    = () => setClicked(false);
+    setOn(true)
+    document.documentElement.classList.add('has-cross')
+    let wasHot = false
 
-    const addLinkListeners = () => {
-      document.querySelectorAll('a, button').forEach((el) => {
-        el.addEventListener('mouseenter', () => setHoveringLink(true));
-        el.addEventListener('mouseleave', () => setHoveringLink(false));
-      });
-    };
+    const move = (e) => {
+      x.set(e.clientX)
+      y.set(e.clientY)
+      const target = e.target
+      const next = target instanceof Element && Boolean(target.closest('a, button'))
+      if (next !== wasHot) {
+        wasHot = next
+        setHot(next)
+      }
+    }
 
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mousedown', onDown);
-    window.addEventListener('mouseup',   onUp);
-    addLinkListeners();
-
-    // Re-attach after potential DOM changes
-    const observer = new MutationObserver(addLinkListeners);
-    observer.observe(document.body, { childList: true, subtree: true });
-
+    window.addEventListener('pointermove', move, { passive: true })
     return () => {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mousedown', onDown);
-      window.removeEventListener('mouseup',   onUp);
-      observer.disconnect();
-    };
-  }, []);
+      window.removeEventListener('pointermove', move)
+      document.documentElement.classList.remove('has-cross')
+    }
+  }, [x, y])
 
-  if (hidden) return null;
+  if (!on) return null
 
   return (
-    <>
-      {/* Inner dot — snaps immediately */}
+    <motion.div
+      aria-hidden
+      className="pointer-events-none fixed left-0 top-0 z-[90] mix-blend-difference"
+      style={{ x: sx, y: sy, translateX: '-50%', translateY: '-50%' }}
+    >
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[100] rounded-full"
-        style={{
-          width: 8,
-          height: 8,
-          backgroundColor: '#64ffda',
-          mixBlendMode: 'difference',
-        }}
-        animate={{
-          x: position.x - 4,
-          y: position.y - 4,
-          scale: clicked ? 0.4 : hoveringLink ? 0 : 1,
-        }}
-        transition={{ type: 'spring', stiffness: 600, damping: 28, mass: 0.3 }}
-      />
-
-      {/* Outer ring — lags slightly for a fluid feel */}
-      <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[99] rounded-full border"
-        style={{
-          width: hoveringLink ? 44 : 36,
-          height: hoveringLink ? 44 : 36,
-          borderColor: '#64ffda',
-          opacity: 0.5,
-        }}
-        animate={{
-          x: position.x - (hoveringLink ? 22 : 18),
-          y: position.y - (hoveringLink ? 22 : 18),
-          scale: clicked ? 0.8 : 1,
-        }}
-        transition={{ type: 'spring', stiffness: 200, damping: 22, mass: 0.6 }}
-      />
-    </>
-  );
+        className="relative h-3.5 w-3.5"
+        animate={{ scale: hot ? 1.7 : 1 }}
+        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+      >
+        <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-white" />
+        <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-white" />
+      </motion.div>
+    </motion.div>
+  )
 }

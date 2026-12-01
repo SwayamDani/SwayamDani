@@ -31,39 +31,38 @@ export default function Contact() {
   };
 
   const inputClass =
-    'w-full px-4 py-3 text-sm bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded text-gray-900 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-[#64ffda] focus:ring-1 focus:ring-[#64ffda]/30 transition-colors duration-200';
+    'w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-[#121212] placeholder:text-[#5c5c5c]/60 focus:border-[#1d4ed8] focus:outline-none focus:ring-1 focus:ring-[#1d4ed8]/30 dark:border-white/10 dark:bg-[#141416] dark:text-[#ececec]'
 
   return (
-    <div className="py-32">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-5xl">
+    <div className="section-pad border-t border-black/8 dark:border-white/8">
+      <div className="hub-shell max-w-5xl">
 
-        {/* Section header */}
         <motion.p
-          className="text-[#64ffda] font-mono text-sm mb-3"
+          className="kicker mb-4"
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           viewport={{ once: true }}
         >
-          06. contact
+          Contact
         </motion.p>
         <motion.h2
-          className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4"
+          className="subhead mb-4"
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.05 }}
+          viewport={{ once: true }}
+        >
+          Get in touch
+        </motion.h2>
+        <motion.p
+          className="body-lg mb-12 max-w-xl"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.1 }}
           viewport={{ once: true }}
         >
-          Get In Touch
-        </motion.h2>
-        <motion.p
-          className="text-slate-500 dark:text-slate-400 max-w-xl mb-16"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.4, delay: 0.2 }}
-          viewport={{ once: true }}
-        >
-          Whether you have a question, opportunity, or just want to say hi — my inbox is open.
+          Open to roles, collaborations, and serious questions.
         </motion.p>
 
         <div className="grid md:grid-cols-5 gap-12 lg:gap-16">
@@ -81,13 +80,13 @@ export default function Contact() {
               { Icon: FiMapPin,  label: 'Location', value: 'San Diego, CA',      href: null },
             ].map(({ Icon, label, value, href }) => (
               <div key={label} className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-9 h-9 rounded border border-slate-200 dark:border-slate-700/60 flex items-center justify-center bg-white dark:bg-[#0d1117]">
-                  <Icon size={16} className="text-[#64ffda]" />
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border border-black/10 bg-white dark:border-white/10 dark:bg-[#141416]">
+                  <Icon size={16} className="text-[#1d4ed8] dark:text-[#93b4ff]" />
                 </div>
                 <div>
                   <p className="text-xs font-mono text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-0.5">{label}</p>
                   {href ? (
-                    <a href={href} className="text-sm text-gray-700 dark:text-slate-300 hover:text-[#64ffda] transition-colors duration-200">
+                    <a href={href} className="text-sm link-quiet">
                       {value}
                     </a>
                   ) : (
@@ -104,7 +103,7 @@ export default function Contact() {
                   href="https://www.linkedin.com/in/swayam-dani-554091299"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded border border-slate-200 dark:border-slate-700/60 flex items-center justify-center bg-white dark:bg-[#0d1117] text-slate-500 hover:text-[#64ffda] hover:border-[#64ffda]/40 transition-all duration-200"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-white text-[#5c5c5c] transition hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] dark:border-white/10 dark:bg-[#141416] dark:text-[#a3a3a3] dark:hover:text-[#93b4ff]"
                   aria-label="LinkedIn"
                 >
                   <FiLinkedin size={16} />
@@ -113,7 +112,7 @@ export default function Contact() {
                   href="https://github.com/SwayamDani"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded border border-slate-200 dark:border-slate-700/60 flex items-center justify-center bg-white dark:bg-[#0d1117] text-slate-500 hover:text-[#64ffda] hover:border-[#64ffda]/40 transition-all duration-200"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 bg-white text-[#5c5c5c] transition hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] dark:border-white/10 dark:bg-[#141416] dark:text-[#a3a3a3] dark:hover:text-[#93b4ff]"
                   aria-label="GitHub"
                 >
                   <FiGithub size={16} />
@@ -132,8 +131,8 @@ export default function Contact() {
           >
             {status.submitted ? (
               <div className="flex flex-col items-center justify-center h-full min-h-[320px] text-center gap-4">
-                <div className="w-12 h-12 rounded-full border-2 border-[#64ffda] flex items-center justify-center">
-                  <FiSend size={20} className="text-[#64ffda]" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#1d4ed8]">
+                  <FiSend size={18} className="text-[#1d4ed8] dark:text-[#93b4ff]" />
                 </div>
                 <p className="text-lg font-semibold text-gray-900 dark:text-white">Message sent!</p>
                 <p className="text-sm text-slate-500 dark:text-slate-400">I'll get back to you as soon as possible.</p>
@@ -210,7 +209,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status.submitting}
-                  className="inline-flex items-center gap-2 px-7 py-3 border border-[#64ffda] text-[#64ffda] text-sm font-semibold rounded-sm hover:bg-[#64ffda]/10 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 accent-glow"
+                  className="btn btn-solid disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <FiSend size={15} />
                   {status.submitting ? 'Sending...' : 'Send Message'}

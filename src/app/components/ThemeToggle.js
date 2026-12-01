@@ -1,45 +1,33 @@
 'use client'
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { FiSun, FiMoon } from 'react-icons/fi';
+import React, { useState, useEffect } from 'react'
+import { FiSun, FiMoon } from 'react-icons/fi'
 
 export default function ThemeToggle() {
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(false)
 
   useEffect(() => {
-    // Read the class already applied by the inline script — no flicker
-    setDarkMode(document.documentElement.classList.contains('dark'));
-  }, []);
+    setDarkMode(document.documentElement.classList.contains('dark'))
+  }, [])
 
   const toggleTheme = () => {
-    const next = !darkMode;
-    setDarkMode(next);
+    const next = !darkMode
+    setDarkMode(next)
     if (next) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      document.documentElement.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
     } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      document.documentElement.classList.remove('dark')
+      localStorage.setItem('theme', 'light')
     }
-  };
+  }
 
   return (
     <button
       onClick={toggleTheme}
       aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="fixed z-50 bottom-6 left-6 p-3 rounded-full bg-white dark:bg-gray-800 shadow-lg border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#64ffda]"
+      className="fixed bottom-5 left-5 z-50 flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white text-[#121212] shadow-sm dark:border-white/10 dark:bg-[#141416] dark:text-[#ececec]"
     >
-      <motion.div
-        initial={{ rotate: 0 }}
-        animate={{ rotate: darkMode ? 180 : 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        {darkMode ? (
-          <FiSun className="text-yellow-500 text-xl" />
-        ) : (
-          <FiMoon className="text-gray-700 text-xl" />
-        )}
-      </motion.div>
+      {darkMode ? <FiSun size={16} /> : <FiMoon size={16} />}
     </button>
-  );
+  )
 }

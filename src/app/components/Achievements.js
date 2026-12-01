@@ -1,107 +1,71 @@
 'use client'
-import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { FiCode, FiBriefcase, FiAward, FiGithub } from 'react-icons/fi';
 
-function Counter({ end, duration = 1800, suffix = '' }) {
-  const [count, setCount] = useState(0);
-  const [started, setStarted] = useState(false);
+import React, { useEffect, useRef, useState } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { easeOut } from './motion/Reveal'
+
+const STATS = [
+  { end: 15, suffix: '+', label: 'Projects shipped' },
+  { end: 3, suffix: '', label: 'Internships' },
+  { end: 5, suffix: '+', label: 'Hackathons' },
+  { end: 50, suffix: '+', label: 'GitHub contributions' },
+]
+
+function Counter({ end, suffix, active, duration = 1600 }) {
+  const [count, setCount] = useState(0)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
-    if (!started) return;
-    let startTime;
-    let raf;
-    const animate = (now) => {
-      if (!startTime) startTime = now;
-      const progress = Math.min((now - startTime) / duration, 1);
-      setCount(Math.floor(end * progress));
-      if (progress < 1) raf = requestAnimationFrame(animate);
-    };
-    raf = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(raf);
-  }, [started, end, duration]);
+    if (!active) return undefined
+    if (reduce) {
+      setCount(end)
+      return undefined
+    }
+    let start
+    let raf
+    const tick = (now) => {
+      if (!start) start = now
+      const p = Math.min((now - start) / duration, 1)
+      const eased = 1 - (1 - p) ** 3
+      setCount(Math.floor(end * eased))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [active, end, duration, reduce])
 
   return (
-    <span onViewportEnter={() => setStarted(true)}>
-      {count}{suffix}
+    <span>
+      {count}
+      {suffix}
     </span>
-  );
+  )
 }
 
 export default function Achievements() {
-  const ref = useRef(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setInView(true); },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => { if (ref.current) observer.unobserve(ref.current); };
-  }, []);
-
-  const stats = [
-    { Icon: FiCode,      value: 15, suffix: '+', label: 'Projects Completed',    accent: '#64ffda' },
-    { Icon: FiBriefcase, value: 3,  suffix: '',  label: 'Professional Internships', accent: '#64ffda' },
-    { Icon: FiAward,     value: 5,  suffix: '+', label: 'Hackathons Participated', accent: '#64ffda' },
-    { Icon: FiGithub,    value: 50, suffix: '+', label: 'GitHub Contributions',  accent: '#64ffda' },
-  ];
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-20% 0px' })
+  const reduce = useReducedMotion()
 
   return (
-    <div ref={ref} className="py-20 border-y border-slate-200 dark:border-slate-800/60">
-      <div className="container mx-auto px-4 md:px-6 lg:px-8">
-        <motion.div
-          className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-        >
-          {stats.map(({ Icon, value, suffix, label, accent }, i) => (
-            <motion.div
-              key={i}
-              className="flex flex-col items-center text-center"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              viewport={{ once: true }}
-            >
-              <Icon size={24} style={{ color: accent }} className="mb-3 opacity-80" />
-              <div
-                className="text-4xl sm:text-5xl font-bold font-display mb-2 tabular-nums"
-                style={{ color: accent }}
-              >
-                {inView ? (
-                  <AnimatedCounter end={value} suffix={suffix} />
-                ) : (
-                  <span>0{suffix}</span>
-                )}
-              </div>
-              <p className="text-sm text-slate-500 dark:text-slate-500 font-medium">{label}</p>
-            </motion.div>
-          ))}
-        </motion.div>
+    <section ref={ref} className="border-y border-black/8 py-16 dark:border-white/8">
+      <div className="hub-shell grid grid-cols-2 gap-8 lg:grid-cols-4 lg:gap-10">
+        {STATS.map((stat, i) => (
+          <motion.div
+            key={stat.label}
+            className="text-center lg:text-left"
+            initial={reduce ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.08, duration: 0.7, ease: easeOut }}
+          >
+            <div className="mb-2 text-4xl font-medium tracking-tight text-[#1d4ed8] tabular-nums dark:text-[#93b4ff] sm:text-5xl">
+              <Counter end={stat.end} suffix={stat.suffix} active={inView} />
+            </div>
+            <p className="text-sm text-[#5c5c5c] dark:text-[#a3a3a3]">{stat.label}</p>
+          </motion.div>
+        ))}
       </div>
-    </div>
-  );
-}
-
-function AnimatedCounter({ end, suffix, duration = 1800 }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTime;
-    let raf;
-    const animate = (now) => {
-      if (!startTime) startTime = now;
-      const progress = Math.min((now - startTime) / duration, 1);
-      setCount(Math.floor(end * progress));
-      if (progress < 1) raf = requestAnimationFrame(animate);
-    };
-    raf = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(raf);
-  }, [end, duration]);
-
-  return <>{count}{suffix}</>;
+    </section>
+  )
 }
