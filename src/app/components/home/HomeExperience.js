@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import SiteNav from '../SiteNav'
 import ProjectReader from './ProjectReader'
 import { AboutChapters, ContactChapter, ProjectsPanel } from './Panels'
 import { PAGE_COLOR, PALETTE, projectColor } from './palette'
@@ -222,7 +223,7 @@ export default function HomeExperience({ projects }) {
   }
   const onPointerMove = (e) => {
     if (e.pointerType !== 'mouse') return
-    fieldRef.current?.setPointer((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2)
+    if (window.matchMedia('(hover: hover)').matches) fieldRef.current?.setPointer((e.clientX / window.innerWidth) * 2 - 1, 1 - (e.clientY / window.innerHeight) * 2)
     if (!drag.current) return
     if (active > 0) fieldRef.current?.drag(e.clientX - drag.current.x, e.clientY - drag.current.y)
     drag.current = { x: e.clientX, y: e.clientY }
@@ -234,7 +235,7 @@ export default function HomeExperience({ projects }) {
   const overlay = listOpen || reading
   const inProjects = route === 'map' || Boolean(project)
   const accent = project ? projectColor(project.slug) : PALETTE[PAGE_COLOR[route] || 1]
-  const current = listOpen || inProjects ? 'map' : route
+  const current = listOpen || inProjects ? 'projects' : route
   // The fixed bars sit outside the scrolling page, so pass the wheel through.
   const passWheel = (e) => {
     if (!overlay) trackRef.current.scrollTop += e.deltaY
@@ -258,14 +259,7 @@ export default function HomeExperience({ projects }) {
         <a href="#" className={styles.home}>
           Swayam Dani
         </a>
-        <nav aria-label="Main">
-          {[['#about', 'About'], ['#map', 'Projects'], ['/blog', 'Blog'], ['#contact', 'Contact']].map(([to, name]) => (
-            <a key={to} href={to} aria-current={to === `#${current}` ? 'page' : undefined}>
-              {name}
-            </a>
-          ))}
-          <a href="/resume">Resume</a>
-        </nav>
+        <SiteNav current={current} onHome />
       </header>
 
       <div
@@ -278,7 +272,10 @@ export default function HomeExperience({ projects }) {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
-        onPointerLeave={endDrag}
+        onPointerLeave={() => {
+          endDrag()
+          fieldRef.current?.clearPointer()
+        }}
         onMouseDown={(e) => {
           // Keep a drag from selecting text.
           if (drag.current) e.preventDefault()

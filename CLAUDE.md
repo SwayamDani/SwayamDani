@@ -31,7 +31,7 @@ This is a **Next.js 15 App Router** personal portfolio site with Sanity CMS for 
 
 ### Page Structure
 
-The home page (`src/app/page.js`) is one continuous scrolling scene in `src/app/components/home/`: `HomeExperience.js` (sections, URL hash, scroll position), `field.js` (three.js points that morph between scenes), `shapes.js` (one drawing per section and project), `palette.js` (colors), `Panels.js` (About, Contact, project list) and `ProjectReader.js` (case study overlay). The hash names the section on screen: `#about`, `#map`, `#<slug>`, `#<slug>/case`, `#projects`, `#contact`. Adding a project means an entry in `src/lib/projects.js`, a builder in `shapes.js` and a color in `palette.js`. Experience and skills live in `src/lib/profile.js`.
+The home page (`src/app/page.js`) is one continuous scrolling scene in `src/app/components/home/`: `HomeExperience.js` (sections, URL hash, scroll position), `field.js` (three.js points that morph between scenes), `shapes.js` (one drawing per section and project), `palette.js` (colors), `Panels.js` (About, Contact, project list) and `ProjectReader.js` (case study overlay). The hash names the section on screen: `#about`, `#map`, `#<slug>`, `#<slug>/case`, `#projects`, `#contact`. Adding a project means an entry in `src/lib/projects.js`, a builder in `shapes.js` and a color in `palette.js`. Experience and skills live in `src/lib/profile.js`. The header menu for every page is `src/app/components/SiteNav.js`.
 
 `/projects/[slug]` pages render `CaseStudy.js` with diagrams from `ProjectDiagram.js`.
 

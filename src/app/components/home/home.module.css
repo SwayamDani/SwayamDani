@@ -82,34 +82,20 @@
   background: var(--bg);
 }
 
-.header a {
+.header:has([aria-expanded='true']) {
+  background: var(--bg);
+}
+
+.header .home {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
-  font-weight: 500;
+  font-weight: 600;
   pointer-events: auto;
   transition: color 140ms var(--snap);
 }
 
-.header nav {
-  display: flex;
-  gap: 1.75rem;
-}
-
-.header nav a {
-  border-bottom: 2px solid transparent;
-}
-
-.header nav [aria-current] {
-  border-color: var(--accent);
-}
-
-.header .home {
-  font-weight: 600;
-}
-
-.header a:hover,
-.header [aria-current] {
+.header .home:hover {
   color: var(--accent);
 }
 
@@ -835,13 +821,8 @@
 @media (max-aspect-ratio: 1/1) {
   .name { font-size: 16vw; }
   .mapLabel { max-width: min(10rem, 44vw); font-size: 0.875rem; }
-  .header { flex-wrap: wrap; padding-block: 0.25rem; }
-  .header nav { width: 100%; justify-content: space-between; gap: 0.5rem; font-size: 0.9375rem; }
-  .mapTitle { display: none; }
-  .asList { top: 0.9rem; z-index: 31; font-size: 0.9375rem; }
-  /* It sits in the header's empty corner, so show it only once the map has settled. */
-  .track[data-flat='false'] .asList { opacity: var(--labels, 0); }
-  .track[data-flat='false'] .map:not([data-labels='true']) .asList { visibility: hidden; }
+  .mapTitle,
+  .asList { top: 3.75rem; font-size: 0.9375rem; }
   /* Rows sit 14vh apart (see mapLayout), so stop short of the label above. */
   .mapLabel::before { width: min(10rem, 44vw); height: calc(14vh - 2.9rem); }
   .project { right: var(--pad); width: auto; bottom: 6rem; }
@@ -851,16 +832,19 @@
   .tagline { margin-top: 1rem; }
   .actions { margin-top: 1.25rem; }
   .readerColumn { width: 100%; margin-top: 45vh; border-top: 1px solid var(--line); border-right: 0; padding-top: 1.5rem; }
-  .bar { top: 5.9rem; }
-  .panel { padding-top: 8rem; }
   .chapter dl > div,
   .reader dl > div,
   .list a { grid-template-columns: 1fr; }
   /* The gap above each chapter is a window onto its scene. */
   .chapterStop { display: block; padding-top: 45vh; }
   .chapter { width: 100%; min-height: 55vh; border-block: 1px solid var(--line); background: var(--bg); padding-block: 2rem 3rem; }
-  .track[data-flat='true'] .chapterStop { padding-top: 6rem; }
+  .track[data-flat='true'] .chapterStop { padding-top: 5rem; }
   .form { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+  .header { padding-block: 0.25rem; }
+  .bar { top: 3.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

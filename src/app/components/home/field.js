@@ -9,7 +9,7 @@ attribute vec3 aFlowFrom;
 attribute vec3 aFlowTo;
 attribute vec4 aSeed;
 attribute float aCluster;
-uniform float uT, uTime, uFlight, uBurst, uSize, uHover, uHoverColor, uAspect, uQuiet;
+uniform float uT, uTime, uFlight, uBurst, uSize, uHover, uHoverColor, uAspect, uQuiet, uPush;
 uniform vec3 uPalette[7];
 uniform vec2 uPointer;
 varying vec3 vColor;
@@ -48,7 +48,7 @@ void main() {
 
   vec2 ndc = gl_Position.xy / gl_Position.w;
   vec2 away = (ndc - uPointer) * vec2(uAspect, 1.0);
-  float push = smoothstep(0.24, 0.0, length(away)) * 0.07;
+  float push = smoothstep(0.24, 0.0, length(away)) * 0.07 * uPush;
   gl_Position.xy += normalize(away + 0.0001) / vec2(uAspect, 1.0) * push * gl_Position.w;
 
   float hover = step(abs(aCluster - uHover), 0.1);
@@ -112,6 +112,7 @@ export function createField({ canvas, slugs, stops, font, portrait, still, onFra
     uHoverColor: { value: 1 },
     uAspect: { value: 1 },
     uQuiet: { value: 0 },
+    uPush: { value: 1 },
     uPointer: { value: new THREE.Vector2(9, 9) },
     uPalette: { value: PALETTE.map((hex) => new THREE.Color(hex)) },
   }
@@ -154,16 +155,21 @@ export function createField({ canvas, slugs, stops, font, portrait, still, onFra
   function placeFor({ scene, place }) {
     // The portrait needs finer points to keep its features.
     const grain = scene === 'about' ? 0.72 : 1
-    if (place === 'center') return { x: 0, y: 0, scale: 1, grain, quiet: 0 }
+    // The pointer parts the points, which would erase the face.
+    const push = scene === 'about' ? 0 : 1
+    if (place === 'center') return { x: 0, y: 0, scale: 1, grain, push, quiet: 0 }
     const side = place === 'side'
     if (view.w < view.h) {
-      return { x: 0, y: view.h * (side ? 0.21 : 0.2), scale: (view.w * (side ? 0.7 : 0.88)) / 10, grain, quiet: 0 }
+      // Beside text, the scene fills the window between the header and the text below it.
+      return side
+        ? { x: 0, y: view.h * 0.24, scale: Math.min(view.w * 0.8, view.h * 0.36) / 10, grain, push, quiet: 0 }
+        : { x: 0, y: view.h * 0.2, scale: (view.w * 0.88) / 10, grain, push, quiet: 0 }
     }
     const scale = Math.min(1, (view.w * 0.56) / 10)
     const besideText = Math.min((view.w * 0.37) / 10, view.h * 0.085)
     return side
-      ? { x: view.w * 0.3, y: 0, scale: besideText, grain, quiet: 1 }
-      : { x: view.w * 0.2, y: 0.1, scale, grain, quiet: 0 }
+      ? { x: view.w * 0.3, y: 0, scale: besideText, grain, push, quiet: 1 }
+      : { x: view.w * 0.2, y: 0.1, scale, grain, push, quiet: 0 }
   }
 
   /** Freeze the points where they are, so a jump can start mid-morph. */
@@ -271,6 +277,7 @@ export function createField({ canvas, slugs, stops, font, portrait, still, onFra
     group.scale.setScalar(here.scale)
     uniforms.uSize.value = pointSize * here.grain
     uniforms.uQuiet.value = here.quiet
+    uniforms.uPush.value = here.push
     renderer.render(world, camera)
 
     const nearMap = jump ? (jump.index === mapStop ? uniforms.uT.value * 3 - 2 : 0) : 1 - Math.abs(position - mapStop) * 4
@@ -335,6 +342,7 @@ export function createField({ canvas, slugs, stops, font, portrait, still, onFra
       if (still) render()
     },
     setPointer: (x, y) => uniforms.uPointer.value.set(x, y),
+    clearPointer: () => uniforms.uPointer.value.set(9, 9),
     drag: (dx, dy) => {
       spin.ty = clamp(spin.ty + dx * 0.005, -1.1, 1.1)
       spin.tx = clamp(spin.tx + dy * 0.004, -0.6, 0.6)
