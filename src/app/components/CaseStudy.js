@@ -1,236 +1,159 @@
-'use client'
-
-import React, { useLayoutEffect, useRef, useSyncExternalStore } from 'react'
-import Link from 'next/link'
 import Image from 'next/image'
-import { motion, useReducedMotion } from 'framer-motion'
-import {
-  FiArrowLeft,
-  FiArrowUpRight,
-  FiGithub,
-  FiExternalLink,
-} from 'react-icons/fi'
-import { Reveal, RevealWords, Stagger, StaggerItem, easeOut } from './motion/Reveal'
-import {
-  getFlightSnapshot,
-  getServerFlightSnapshot,
-  setFlightLanding,
-  subscribeFlight,
-} from '@/lib/projectFlight'
-import { jumpToTop } from '@/lib/motionFrame'
+import Link from 'next/link'
+import { projectColor } from './home/palette'
+import ProjectDiagram, { hasDiagram } from './ProjectDiagram'
+
+function Fact({ label, children }) {
+  return (
+    <div className="grid grid-cols-[6rem_1fr] gap-4 border-b border-rule py-3">
+      <dt className="font-medium">{label}</dt>
+      <dd className="min-w-0 text-ink/80">{children}</dd>
+    </div>
+  )
+}
+
+function Section({ title, children }) {
+  return (
+    <section className="border-t border-rule pt-6">
+      <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
+      <div className="mt-6">{children}</div>
+    </section>
+  )
+}
+
+function Rows({ section, numbered = false }) {
+  const List = numbered ? 'ol' : 'ul'
+  return (
+    <Section title={section.title}>
+      <List>
+        {section.steps.map((step, i) => (
+          <li key={step.label} className="grid gap-x-6 gap-y-1 border-t border-rule py-4 sm:grid-cols-3">
+            <h3 className="font-medium">
+              {numbered && <span className="label mr-3">{i + 1}</span>}
+              {step.label}
+            </h3>
+            <p className="text-ink/80 sm:col-span-2">{step.detail}</p>
+          </li>
+        ))}
+      </List>
+    </Section>
+  )
+}
+
+function Figures({ section }) {
+  return (
+    <Section title={section.title}>
+      <dl>
+        {section.steps.map(({ label, detail }) => (
+          <div key={label} className="grid items-baseline gap-x-6 gap-y-1 border-t border-rule py-4 sm:grid-cols-3">
+            <dt className="display text-2xl !leading-tight">{label}</dt>
+            <dd className="text-ink/80 sm:col-span-2">{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )
+}
+
+function Statements({ section }) {
+  return (
+    <Section title={section.title}>
+      <ul className="max-w-[62ch] space-y-3 text-lg">
+        {section.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </Section>
+  )
+}
 
 export default function CaseStudy({ project, nextProject }) {
-  const reduce = useReducedMotion()
-  const frameRef = useRef(null)
-  const snap = useSyncExternalStore(
-    subscribeFlight,
-    getFlightSnapshot,
-    getServerFlightSnapshot,
-  )
-  const flying = snap.flight?.slug === project.slug
-
-  useLayoutEffect(() => {
-    const el = frameRef.current
-    if (!el) return undefined
-    jumpToTop()
-    return setFlightLanding(project.slug, el)
-  }, [project.slug])
-
   return (
-    <article className="pb-24 pt-28">
-      <div className="hub-shell">
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: easeOut }}
-        >
-          <Link href="/#work" className="link-quiet mb-10 inline-flex items-center gap-2 text-sm">
-            <FiArrowLeft size={15} />
-            All work
-          </Link>
+    <article style={{ '--accent': projectColor(project.slug) }}>
+      <header className="shell pb-10 pt-10 lg:pb-16 lg:pt-16">
+        <a href="/#map" className="link">
+          All projects
+        </a>
+        <h1 className="display mt-10 max-w-[16ch] text-[clamp(2.125rem,7vw,6.5rem)]">{project.title}</h1>
+        <p className="mt-6 max-w-[40ch] text-[clamp(1.25rem,2vw,1.75rem)] leading-snug">{project.tagline}</p>
+      </header>
 
-          <p className="kicker mb-4">Case study</p>
-          <RevealWords
-            as="h1"
-            className="headline mb-5 max-w-4xl !text-[clamp(2.2rem,5vw,3.5rem)]"
-            delay={0.08}
-            text={project.title}
-          />
-          <motion.p
-            className="body-lg mb-8 max-w-2xl"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35, ease: easeOut }}
-          >
-            {project.tagline}
-          </motion.p>
-
-          <motion.div
-            className="mb-12 flex flex-wrap gap-3"
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5, ease: easeOut }}
-          >
+      <div className="border-t border-rule">
+        <div className="shell grid gap-10 py-10 lg:grid-cols-12 lg:gap-6 lg:py-16">
+          <dl className="lg:sticky lg:top-22 lg:col-span-4 lg:mr-10 lg:self-start">
+            {project.dates && <Fact label="Dates">{project.dates}</Fact>}
+            <Fact label="Stack">{project.tech.join(', ')}</Fact>
             {project.demoUrl && (
-              <motion.a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-solid"
-                whileHover={reduce ? undefined : { y: -2, scale: 1.03 }}
-              >
-                Live product
-                <FiExternalLink size={14} />
-              </motion.a>
-            )}
-            {project.blogUrl && (
-              <a href={project.blogUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                {project.blogLabel || 'Writeup'}
-                <FiArrowUpRight size={14} />
-              </a>
-            )}
-            {project.github && (
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                <FiGithub size={15} />
-                Source
-              </a>
-            )}
-          </motion.div>
-
-          <div className="mb-12 flex flex-wrap gap-2">
-            {project.tech.map((t, i) => (
-              <motion.span
-                key={t}
-                className="rounded-full border border-black/10 px-3 py-1 text-xs text-[#5c5c5c] dark:border-white/10 dark:text-[#a3a3a3]"
-                initial={reduce ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.55 + i * 0.04, duration: 0.45, ease: easeOut }}
-              >
-                {t}
-              </motion.span>
-            ))}
-          </div>
-        </motion.div>
-
-        <div
-          ref={frameRef}
-          className="relative mb-16 aspect-[16/9] overflow-hidden rounded-2xl border border-black/8 bg-[#eceae4] dark:border-white/8 dark:bg-[#1a1a1c]"
-          style={{ visibility: flying ? 'hidden' : 'visible' }}
-        >
-          {project.screenshot ? (
-            <Image
-              src={project.screenshot}
-              alt={`${project.title} screenshot`}
-              fill
-              className="object-cover object-top"
-              sizes="(max-width: 1080px) 100vw, 1080px"
-              priority
-            />
-          ) : (
-            <div
-              className="absolute inset-0"
-              style={{
-                background: `radial-gradient(ellipse at 60% 40%, ${project.accent || '#1d4ed8'}88, #141416 72%)`,
-              }}
-            />
-          )}
-        </div>
-
-        <div className="mb-16 grid gap-12 lg:grid-cols-2">
-          <Reveal>
-            <h2 className="mb-4 text-xl font-medium tracking-tight">{project.origin.title}</h2>
-            <div className="space-y-4 text-[15px] leading-relaxed text-[#5c5c5c] dark:text-[#a3a3a3]">
-              {project.origin.body.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <div className="panel p-6 sm:p-8">
-              <h2 className="mb-6 text-xl font-medium tracking-tight">{project.process.title}</h2>
-              <ol className="space-y-6">
-                {project.process.steps.map((step, i) => (
-                  <motion.li
-                    key={step.label}
-                    className="grid grid-cols-[2rem_1fr] gap-3"
-                    initial={reduce ? false : { opacity: 0, x: 16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.6, ease: easeOut }}
-                  >
-                    <span className="pt-0.5 text-xs text-[#1d4ed8] dark:text-[#93b4ff]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <div>
-                      <h3 className="mb-1 font-medium">{step.label}</h3>
-                      <p className="text-sm leading-relaxed text-[#5c5c5c] dark:text-[#a3a3a3]">
-                        {step.detail}
-                      </p>
-                    </div>
-                  </motion.li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
-        </div>
-
-        <section className="mb-16">
-          <Reveal>
-            <h2 className="mb-5 text-xl font-medium tracking-tight">{project.outcomes.title}</h2>
-          </Reveal>
-          <Stagger className="grid gap-3 sm:grid-cols-2" stagger={0.1}>
-            {project.outcomes.items.map((item) => (
-              <StaggerItem key={item}>
-                <div className="panel p-5 text-sm leading-relaxed text-[#5c5c5c] dark:text-[#a3a3a3]">
-                  {item}
-                </div>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </section>
-
-        <Reveal>
-          <div className="panel flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="kicker mb-2">Next</p>
-              <p className="text-lg font-medium tracking-tight">
-                {project.demoUrl ? 'Open the live product' : 'Product is private — case study only'}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {project.demoUrl && (
-                <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+              <Fact label="Live">
+                <a href={project.demoUrl} className="link break-words">
                   {new URL(project.demoUrl).hostname}
-                  <FiArrowUpRight size={14} />
                 </a>
-              )}
-              {project.blogUrl && (
-                <a href={project.blogUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                  {project.blogLabel || 'Blog'}
+              </Fact>
+            )}
+            <Fact label="Source">
+              {project.github ? (
+                <a href={project.github} className="link">
+                  GitHub
                 </a>
+              ) : (
+                'Private'
               )}
-            </div>
-          </div>
-        </Reveal>
+            </Fact>
+            {project.blogUrl && (
+              <Fact label="Writeup">
+                <a href={project.blogUrl} className="link">
+                  {project.blogLabel || 'Read'}
+                </a>
+              </Fact>
+            )}
+          </dl>
 
-        {nextProject && (
-          <Reveal delay={0.1}>
-            <div className="mt-14 border-t border-black/10 pt-8 dark:border-white/10">
-              <p className="mb-2 text-xs text-[#5c5c5c] dark:text-[#a3a3a3]" style={{ fontFamily: '"JetBrains Mono", monospace' }}>
-                Next case study
-              </p>
-              <Link
-                href={`/projects/${nextProject.slug}`}
-                className="group inline-flex items-center gap-2 text-2xl font-medium tracking-tight hover:text-[#1d4ed8] dark:hover:text-[#93b4ff]"
-              >
-                {nextProject.title}
-                <FiArrowUpRight className="transition duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-              </Link>
-            </div>
-          </Reveal>
-        )}
+          <div className="min-w-0 space-y-16 lg:col-span-8">
+            <p className="max-w-[62ch] text-xl leading-normal">{project.description}</p>
+
+            {project.screenshot && (
+              <Image
+                src={project.screenshot}
+                alt={`${project.title} screenshot`}
+                width={961}
+                height={586}
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="h-auto w-full border border-rule"
+                priority
+              />
+            )}
+
+            {hasDiagram(project.slug) && <ProjectDiagram project={project} />}
+
+            <Section title={project.origin.title}>
+              <div className="max-w-[62ch] space-y-4 text-lg">
+                {project.origin.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </Section>
+
+            {project.walkthrough && <Rows section={project.walkthrough} numbered />}
+            <Rows section={project.process} />
+            {project.decisions && <Rows section={project.decisions} />}
+            {project.figures && <Figures section={project.figures} />}
+            <Statements section={project.outcomes} />
+            {project.limits && <Statements section={project.limits} />}
+          </div>
+        </div>
       </div>
+
+      {nextProject && (
+        <Link
+          href={`/projects/${nextProject.slug}`}
+          className="block border-t border-rule transition-colors duration-150 ease-snap hover:bg-ink hover:text-paper"
+        >
+          <span className="shell block py-10 lg:py-16">
+            Next project
+            <span className="display mt-4 block text-[clamp(1.75rem,5vw,4.5rem)]">{nextProject.title}</span>
+          </span>
+        </Link>
+      )}
     </article>
   )
 }

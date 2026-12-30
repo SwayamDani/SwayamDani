@@ -28,14 +28,14 @@ End-to-end async pipeline for alpha signal generation: financial news crawl → 
 </td>
 <td width="50%" valign="top">
 
-#### [Swarm](https://github.com/SwayamDani/Swarm) &nbsp; `Qualcomm Multiverse Hackathon`
-Privacy-first federated AI workspace. Local LLM nodes coordinated through federated RAG with zero data egress. MCP integrations across Gmail, Calendar, Slack, GitHub, and Notion — Railway relay for peer discovery and session routing under latency constraints.
+#### [TiDani](https://github.com/SwayamDani/TiDani) &nbsp; `Formerly Swarm`
+Federated AI workspace. Each computer runs a Rust node that indexes its own files and keeps them there. A Cloudflare control plane routes each question to the computers likely to hold the answer and replies with citations. Started at the Qualcomm Multiverse Hackathon.
 
 <br/>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)&nbsp;![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)&nbsp;![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logoColor=white)&nbsp;![RAG](https://img.shields.io/badge/Federated%20RAG-6366f1?style=flat-square&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)&nbsp;![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)&nbsp;![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)&nbsp;![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=white)
 
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SwayamDani/Swarm)
+[![Live](https://img.shields.io/badge/tidani.tech-14160f?style=flat-square)](https://tidani.tech)&nbsp;[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SwayamDani/TiDani)
 
 </td>
 </tr>

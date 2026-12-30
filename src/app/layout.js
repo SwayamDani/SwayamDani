@@ -1,20 +1,25 @@
 import './globals.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
-import ThemeToggle from './components/ThemeToggle'
-import SmoothScroll from './components/SmoothScroll'
-import ProjectFlight from './components/ProjectFlight'
-import Cursor from './components/Cursor'
 import Script from 'next/script'
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
+
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo' })
+const plexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-plex-sans',
+})
+const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-plex-mono' })
 
 export const metadata = {
   title: 'Swayam Dani',
   description:
-    'CS student at UC San Diego. Portfolio, case studies, and projects at swayamdani.com.',
+    'Computer science student at UC San Diego. I build backends for AI systems.',
   openGraph: {
     title: 'Swayam Dani',
     description:
-      'Portfolio, case studies, and live projects — tutorials, tools, and systems work.',
+      'Projects, case studies and resume. Computer science at UC San Diego.',
     url: 'https://swayamdani.com',
     siteName: 'Swayam Dani',
     type: 'website',
@@ -30,40 +35,30 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Swayam Dani',
-    description: 'Portfolio, case studies, and live projects.',
+    description: 'Projects, case studies and resume.',
     images: ['https://swayamdani.com/assets/images/profile.jpg'],
   },
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link
-          href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&f[]=jetbrains-mono@400,500&display=swap"
-          rel="stylesheet"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;if(t==='dark'||(t===null&&d)){document.documentElement.classList.add('dark');}}catch(e){}})();`,
-          }}
-        />
+    <html lang="en" className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
         <Script
           id="cloudflare-analytics"
           strategy="afterInteractive"
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "c8307c0beb59419a8aac8f45eb964228"}'
         />
-      </head>
-      <body className="min-h-screen bg-[#f8f7f4] text-[#121212] dark:bg-[#0c0c0d] dark:text-[#ececec]">
-        <SmoothScroll>
-          <Cursor />
-          <ThemeToggle />
-          <Navbar />
-          <main>{children}</main>
-          <Footer />
-          <ProjectFlight />
-        </SmoothScroll>
       </body>
     </html>
   )

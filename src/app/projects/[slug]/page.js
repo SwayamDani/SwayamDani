@@ -16,10 +16,10 @@ export async function generateMetadata({ params }) {
   const project = getProject(slug)
   if (!project) return { title: 'Project not found' }
   return {
-    title: `${project.title} — Case Study | Swayam Dani`,
+    title: `${project.title} | Swayam Dani`,
     description: project.tagline,
     openGraph: {
-      title: `${project.title} — Case Study`,
+      title: `${project.title}`,
       description: project.tagline,
       url: `https://swayamdani.com/projects/${project.slug}`,
     },

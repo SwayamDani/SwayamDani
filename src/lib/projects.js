@@ -3,76 +3,168 @@
  */
 export const PROJECTS = [
   {
-    slug: 'swarm',
-    title: 'Swarm',
-    tagline: 'Privacy-first federated AI mesh on machines you own.',
+    slug: 'tidani',
+    title: 'TiDani',
+    dates: 'Mar 2026 – now',
+    tagline: 'Ask questions across your team’s files without uploading them.',
     description:
-      'Privacy-first federated AI workspace: local LLM nodes coordinated through federated RAG with zero data egress. MCP integrations and a relay architecture for peer discovery under latency constraints.',
+      'Each computer runs a small Rust node that indexes its own files and keeps them there. A Cloudflare control plane sends each question to the computers likely to hold the answer, and the reply cites the files it used. TiDani was called Swarm until December 2026.',
     featured: true,
     order: 1,
-    tech: ['Python', 'FastAPI', 'Ollama', 'RAG', 'MCP', 'Tailscale'],
-    demoUrl: 'https://swarm.swayamdani.com',
-    github: 'https://github.com/SwayamDani/swarm',
+    tech: ['Rust', 'TypeScript', 'Cloudflare Workers', 'React', 'Electron', 'ONNX Runtime', 'Terraform'],
+    demoUrl: 'https://tidani.tech',
+    github: 'https://github.com/SwayamDani/TiDani',
     screenshot: null,
-    blogUrl: 'https://blogs.swayamdani.com',
-    blogLabel: 'Deep writeup (coming soon)',
-    accent: '#7c6cff',
+    blogUrl: null,
     origin: {
       title: 'How the idea started',
       body: [
-        'At the Qualcomm Multiverse Hackathon, the brief was edge intelligence — not another cloud chatbot. The tension was clear: useful AI assistants leak context to third-party APIs by default.',
-        'Swarm started from a simple constraint: every token of personal data should stay on hardware the user controls, while still answering questions that span Gmail, Calendar, Slack, GitHub, and Notion.',
+        'It began as Swarm at the Qualcomm Multiverse Hackathon, where the brief was edge intelligence. Most AI assistants send your context to third-party APIs by default.',
+        'The constraint has stayed the same since: files live on the computers that own them, and only the passages a question needs are sent.',
       ],
     },
     process: {
-      title: 'How it was built',
+      title: 'The parts',
       steps: [
         {
-          label: 'Architecture',
+          label: 'Node',
           detail:
-            'Split the system into Orchestrator (query planning + synthesis), Aligner nodes (local RAG with security tiers), and a client layer (web + Tauri). Nothing reaches a public LLM API.',
+            'A Rust agent watches the folders you share and builds a local index: keyword search plus int8 embeddings, run on the CPU with ONNX Runtime. Spreadsheets also load into a local SQL store. The node checks access levels itself before anything leaves the machine.',
         },
         {
-          label: 'Federated retrieval',
+          label: 'Control plane',
           detail:
-            'Queries fan out to every Aligner, results are merged and reranked, then streamed back. Restricted chunks never leave the edge node — the orchestrator never sees them.',
+            'TypeScript on Cloudflare Workers, D1 and Durable Objects handles sign-in, workspaces and access rules. The router learns which computers answer which kinds of question, so it asks fewer of them over time.',
         },
         {
-          label: 'Networking & auth',
+          label: 'Question pipeline',
           detail:
-            'Tailscale mesh for zero-trust WireGuard links, JWT + RBAC at the orchestrator, WebSocket streaming for token-by-token responses under real latency budgets.',
+            'Classifies the question, searches the chosen computers in parallel, reranks the passages, runs SQL for spreadsheet questions, and streams an answer with citations.',
         },
+      ],
+    },
+    walkthrough: {
+      title: 'One question, start to finish',
+      steps: [
+        {
+          label: 'Access is settled first',
+          detail:
+            'The control plane issues a signed grant for each computer it may ask. The grant names the session, the computer and the highest access level allowed.',
+        },
+        {
+          label: 'The router picks computers',
+          detail:
+            'Each computer shares coded summaries of its index: topic centroids and Bloom filters of the words and file names it holds. The router compares the question with those, and reads only summaries at or below the asker’s level.',
+        },
+        {
+          label: 'Computers search themselves',
+          detail:
+            'Each one verifies the grant, then runs keyword and vector search together. The access filter runs inside the search, before a passage can be ranked.',
+        },
+        {
+          label: 'Results are checked again',
+          detail:
+            'The control plane drops any passage above the grant’s level, even though the computer has already filtered it.',
+        },
+        {
+          label: 'The answer streams back',
+          detail:
+            'Passages from every computer are merged and reranked, and the language model answers with citations. The passages are used for that question and then dropped.',
+        },
+      ],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Rewrite the node in Rust',
+          detail:
+            'The first version was Python, with ChromaDB, BM25 and DuckDB each holding part of the index. The Rust node replaced the search index with one encrypted SQLite database and memory-mapped vector files.',
+        },
+        {
+          label: 'One transaction per file',
+          detail:
+            'A file’s chunks, keywords and vectors change together or not at all. An edited file cannot return its old text, because the stores can no longer disagree.',
+        },
+        {
+          label: 'Store one bit per dimension',
+          detail:
+            'Each passage’s vector is kept as sign bits. The question’s vector stays at full precision, which recovers part of the ranking quality at no storage cost.',
+        },
+        {
+          label: 'Keep the index off the cloud',
+          detail:
+            'Cloudflare holds no file content and no embedding of a document passage. The cost is that a computer has to be online to be searched.',
+        },
+        {
+          label: 'Refuse before guessing',
+          detail:
+            'If nothing relevant is found, the search says so.',
+        },
+      ],
+    },
+    figures: {
+      title: 'In numbers',
+      steps: [
+        {
+          label: '48 bytes',
+          detail:
+            'Size of the sign-bit vector stored for each passage.',
+        },
+        {
+          label: 'A quarter',
+          detail:
+            'Most the index may use, relative to the size of the files it covers. This is the design budget.',
+        },
+        {
+          label: '741',
+          detail:
+            'Rust tests in the node’s repository.',
+        },
+        {
+          label: '256-bit',
+          detail:
+            'Storage key, generated on each computer and never sent off it.',
+        },
+      ],
+    },
+    limits: {
+      title: 'Known limits',
+      items: [
+        'The Rust node has no packaged installer yet. You build it from source.',
+        'The node’s security tests run on Linux only.',
+        'It cannot protect files from malware running under your own account while the computer is unlocked.',
       ],
     },
     outcomes: {
       title: 'What shipped',
       items: [
-        'Working private AI mesh with local Ollama inference (llama3.1:8b / llama3.2:3b roles).',
-        'MCP integrations across productivity surfaces without cloud data egress.',
-        'Product site at swarm.swayamdani.com with docs-ready positioning.',
+        'Web and desktop apps from one React codebase, live at tidani.tech.',
+        'An Apache 2.0 repository with an end-to-end test stack that runs in Docker.',
+        'A written security model for the node that names the test behind each claim.',
       ],
     },
   },
   {
     slug: 'password-manager',
     title: 'Password Security Assessment Tool',
-    tagline: 'Know password health without sending the password in the clear.',
+    dates: 'Mar – May 2025',
+    tagline: 'Checks saved passwords against known breaches by sharing five characters of a hash.',
     description:
-      'Full-stack app to assess password strength and check breach history via k-Anonymity API. Argon2 hashing, Redis caching, JWT auth, and a live analytics dashboard.',
+      'The server hashes each password and sends the first five characters to Have I Been Pwned. A dashboard flags passwords that are weak, reused or old.',
     featured: true,
     order: 2,
-    tech: ['Python', 'FastAPI', 'React', 'Redis', 'JWT', 'Argon2'],
+    tech: ['Python', 'FastAPI', 'Next.js', 'Redis', 'JWT', 'Argon2'],
     demoUrl: 'https://passwordmanager.swayamdani.com',
     github: 'https://github.com/SwayamDani/passwordManager',
     screenshot: '/assets/projects/password-manager.png',
-    blogUrl: 'https://blogs.swayamdani.com',
-    blogLabel: 'Deep writeup (coming soon)',
-    accent: '#64ffda',
+    blogUrl: '/blog/behind-the-scenes-creating-a-password-security-assessment-tool',
+    blogLabel: 'How I built it',
     origin: {
       title: 'How the idea started',
       body: [
         'Most “password checkers” either trust a black-box API with your full password or give vague strength meters. Neither teaches secure habits.',
-        'The goal was a tool that feels like a product: breach awareness via k-Anonymity (only a hash prefix leaves the client), strong hashing for stored credentials, and a dashboard that makes risk visible.',
+        'I wanted breach checks through k-Anonymity, where the breach service only sees a hash prefix, plus encryption for saved credentials and a dashboard that shows the risk.',
       ],
     },
     process: {
@@ -81,48 +173,129 @@ export const PROJECTS = [
         {
           label: 'Threat model first',
           detail:
-            'Designed around never transmitting full passwords for breach checks. Used range queries against Have I Been Pwned–style APIs so only partial hashes travel the network.',
+            'The breach service never receives a full password or a full hash. The server sends a five-character prefix to Have I Been Pwned and compares the returned suffixes itself.',
         },
         {
           label: 'API & auth',
           detail:
-            'FastAPI backend with Argon2 for password hashing, JWT for stateless sessions, and Redis to cache expensive checks without leaking secrets.',
+            'FastAPI backend with Argon2 for password hashing, JWT for stateless sessions, and Redis to rate-limit repeated login attempts.',
         },
         {
           label: 'Product surface',
           detail:
-            'Interactive dashboard for real-time password health analytics — clarity over fear, so users actually change weak credentials.',
+            'A live dashboard of password health, written to get people to change weak passwords without scaring them.',
         },
+      ],
+    },
+    walkthrough: {
+      title: 'One breach check, start to finish',
+      steps: [
+        {
+          label: 'Hash',
+          detail:
+            'The server takes the SHA-1 hash of the password, which is 40 characters long.',
+        },
+        {
+          label: 'Send a prefix',
+          detail:
+            'It sends the first five characters to the Pwned Passwords range API.',
+        },
+        {
+          label: 'Receive candidates',
+          detail:
+            'The API returns every known suffix that starts with that prefix, each with a count of how often it has appeared in breaches.',
+        },
+        {
+          label: 'Compare locally',
+          detail:
+            'The server looks for its own suffix in the list. The API never learns which suffix it was looking for, or whether there was a match.',
+        },
+      ],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Three treatments for three secrets',
+          detail:
+            'The login password is hashed with Argon2, because it never needs to be read back. Saved account passwords are encrypted with Fernet, because they do. SHA-1 is used only for the breach lookup, because that is the format the breach database uses.',
+        },
+        {
+          label: 'Derive the encryption key',
+          detail:
+            'The key that protects saved passwords comes from PBKDF2.',
+        },
+        {
+          label: 'Slow down guessing',
+          detail:
+            'Redis counts login attempts per address and blocks further tries once the limit is reached. Two-factor sign-in with authenticator codes is available as well.',
+        },
+        {
+          label: 'Two databases',
+          detail:
+            'SQLite for local development and PostgreSQL in production, with a migration script between them.',
+        },
+      ],
+    },
+    figures: {
+      title: 'In numbers',
+      steps: [
+        {
+          label: '5 of 40',
+          detail:
+            'Hash characters shared with the breach service.',
+        },
+        {
+          label: '100,000',
+          detail:
+            'PBKDF2 iterations used to derive the encryption key.',
+        },
+        {
+          label: '90 days',
+          detail:
+            'Age at which a saved password is flagged for a change.',
+        },
+        {
+          label: '5',
+          detail:
+            'Strength checks: length, uppercase, lowercase, digits and symbols.',
+        },
+      ],
+    },
+    limits: {
+      title: 'Known limits',
+      items: [
+        'The app’s own server does see the password. Only the outside breach service is kept from it.',
+        'The strength score counts character types, so a predictable password can still score well.',
       ],
     },
     outcomes: {
       title: 'What shipped',
       items: [
-        'Production-style full-stack security tool with live demo at passwordmanager.swayamdani.com.',
-        'End-to-end auth, caching, and breach-check pipeline suitable for a portfolio case study and interviews.',
+        'A live demo at passwordmanager.swayamdani.com.',
+        'Sign-in, breach checks, reuse detection and a password generator working end to end.',
       ],
     },
   },
   {
     slug: 'unirideshare',
     title: 'UniRideShare',
-    tagline: 'Campus rideshare built for university ecosystems.',
+    dates: 'Nov 2024 – Mar 2025',
+    tagline: 'Ride sharing for students on the same campus.',
     description:
-      'Real-time college rideshare with geolocation, Firebase auth, dynamic route filtering, and in-app chat for safer ride coordination.',
+      'Students start or join a ride group to the airport, the metro or home, then sort out details in the group chat. Firebase handles sign-in and live updates. Google Maps draws the route.',
     featured: true,
     order: 3,
     tech: ['React', 'Firebase', 'Firestore', 'Google Maps'],
     demoUrl: 'https://unirideshare.swayamdani.com',
     github: 'https://github.com/SwayamDani/unirideshare',
     screenshot: '/assets/projects/unirideshare.png',
-    blogUrl: 'https://blogs.swayamdani.com',
-    blogLabel: 'Deep writeup (coming soon)',
-    accent: '#38bdf8',
+    blogUrl: null,
     origin: {
       title: 'How the idea started',
       body: [
         'Generic rideshare ignores campus realities: dorms, class schedules, trust among students, and routes that only make sense inside a university network.',
-        'UniRideShare was co-founded to make short campus trips safer and cheaper — with identity and chat that belong to the school community, not anonymous city-wide drivers.',
+        'UniRideShare was co-founded to make short campus trips safer and cheaper, with student profiles and a group chat before anyone gets in a car.',
       ],
     },
     process: {
@@ -131,12 +304,12 @@ export const PROJECTS = [
         {
           label: 'Real-time core',
           detail:
-            'Firebase auth + realtime data for ride posts, matching, and messaging so students see updates without refreshing.',
+            'Firebase sign-in, with ride groups and messages in Firestore so students see updates without refreshing.',
         },
         {
-          label: 'Maps & filtering',
+          label: 'Maps',
           detail:
-            'Google Maps geolocation with dynamic route filtering — riders find trips that actually overlap their path, not noise from across town.',
+            'Google Maps shows the route from each group’s starting point to its destination.',
         },
         {
           label: 'Trust UX',
@@ -145,35 +318,84 @@ export const PROJECTS = [
         },
       ],
     },
+    walkthrough: {
+      title: 'One ride, start to finish',
+      steps: [
+        {
+          label: 'Create a group',
+          detail:
+            'A student picks a type of trip, a start and a destination from Google’s place search, a date and the number of seats.',
+        },
+        {
+          label: 'Find a group',
+          detail:
+            'Other students browse open groups and filter by type of trip, such as airport, metro or on campus.',
+        },
+        {
+          label: 'Join',
+          detail:
+            'Joining adds the student to the group, which then appears in their own list of rides.',
+        },
+        {
+          label: 'Plan',
+          detail:
+            'The group page shows the driving route with directions, next to a group chat.',
+        },
+        {
+          label: 'Leave',
+          detail:
+            'Leaving removes the student from the group so someone else can take the place.',
+        },
+      ],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Groups instead of drivers',
+          detail:
+            'City apps match one rider with one driver. Students heading to the same airport need to find each other, so the ride group is the main object in the app.',
+        },
+        {
+          label: 'Chat stored under each group',
+          detail:
+            'Messages live in a collection inside their group. The chat subscribes to that collection only, and new messages appear without a refresh.',
+        },
+        {
+          label: 'No server to run',
+          detail:
+            'Firebase provides sign-in and the database, so the React app talks to it directly.',
+        },
+      ],
+    },
     outcomes: {
       title: 'What shipped',
       items: [
-        'Live product presence at unirideshare.swayamdani.com.',
-        'Working rideshare loop: post, filter, chat, coordinate — tailored to university life.',
+        'A live site at unirideshare.swayamdani.com.',
+        'The full loop: create a group, join one, chat, and see the route.',
       ],
     },
   },
   {
     slug: 'alphalens',
     title: 'AlphaLens',
-    tagline: 'Quantitative signal research for a live stock universe.',
+    dates: 'Feb – Apr 2026',
+    tagline: 'News-driven signal research across 50 stocks.',
     description:
-      'End-to-end async pipeline: financial news crawl, semantic embedding with sentence-transformers + pgvector, alpha feature generation, and Telegram alerts — with IC tracking and TimescaleDB backtesting.',
+      'Crawls financial news, embeds it, scores signals and sends Telegram alerts. Tracks information coefficient and decay to show which signals hold up.',
     featured: true,
     order: 4,
     tech: ['Python', 'FastAPI', 'TimescaleDB', 'pgvector'],
     demoUrl: null,
     github: null,
     screenshot: null,
-    blogUrl: 'https://blogs.swayamdani.com',
-    blogLabel: 'Deep writeup (coming soon)',
-    accent: '#fbbf24',
+    blogUrl: null,
     proprietary: true,
     origin: {
       title: 'How the idea started',
       body: [
-        'Discretionary news reading does not scale. Institutional-style research needs a pipeline: ingest → embed → score → alert → measure decay.',
-        'AlphaLens began as infrastructure for systematic signal research across a focused equity universe, not a demo chart pack.',
+        'One person can only read so much news. Systematic research needs a pipeline that ingests, embeds, scores, alerts and then measures decay.',
+        'AlphaLens began as infrastructure for systematic signal research across a fixed set of 50 stocks.',
       ],
     },
     process: {
@@ -182,48 +404,123 @@ export const PROJECTS = [
         {
           label: 'Ingest & embed',
           detail:
-            'Async news crawl into semantic embeddings (sentence-transformers) stored in PostgreSQL/pgvector with IVFFlat for retrieval at research speed.',
+            'Async news crawl into semantic embeddings (sentence-transformers) stored in PostgreSQL/pgvector with an IVFFlat index for fast retrieval.',
         },
         {
           label: 'Signal layer',
           detail:
-            'Alpha feature generation with IC and signal-decay tracking so weak ideas die fast and strong ones get attention.',
+            'Alpha feature generation with IC and signal-decay tracking so weak signals are dropped early.',
         },
         {
           label: 'Ops',
           detail:
-            'Multi-service orchestration, Railway deployment, TimescaleDB for time-series storage and backtesting, Telegram for real-time desk alerts.',
+            'Multi-service orchestration, Railway deployment, TimescaleDB for time-series storage and backtesting, Telegram for real-time alerts.',
         },
+      ],
+    },
+    walkthrough: {
+      title: 'One article, start to finish',
+      steps: [
+        {
+          label: 'Crawl',
+          detail:
+            'An async crawler collects financial news.',
+        },
+        {
+          label: 'Embed',
+          detail:
+            'An AI worker turns each article into a vector with sentence-transformers and stores it in PostgreSQL through pgvector.',
+        },
+        {
+          label: 'Score',
+          detail:
+            'Features extracted from the text become signals for the stocks in the 50-stock universe.',
+        },
+        {
+          label: 'Alert',
+          detail:
+            'The notifier sends signals to Telegram as they are generated.',
+        },
+        {
+          label: 'Measure',
+          detail:
+            'Each signal is compared with what the price did next, and its accuracy is tracked as time passes.',
+        },
+      ],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Judge signals by information coefficient',
+          detail:
+            'The information coefficient is the correlation between a signal and the return that follows it. It puts one number on whether a signal predicts anything.',
+        },
+        {
+          label: 'Track decay',
+          detail:
+            'A signal that works for a day and one that works for two weeks need different handling. Decay shows how long the information lasts.',
+        },
+        {
+          label: 'Coordinate through the database',
+          detail:
+            'The crawler, AI worker, notifier and API share PostgreSQL and do not call each other. One can restart without taking down the rest.',
+        },
+        {
+          label: 'One database for text, vectors and prices',
+          detail:
+            'pgvector handles similarity search and TimescaleDB handles time series, both inside PostgreSQL. Backtests can join news to prices in one query.',
+        },
+      ],
+    },
+    figures: {
+      title: 'In numbers',
+      steps: [
+        {
+          label: '50',
+          detail:
+            'Stocks in the universe.',
+        },
+        {
+          label: '4',
+          detail:
+            'Services: crawler, AI worker, notifier and API.',
+        },
+      ],
+    },
+    limits: {
+      title: 'Known limits',
+      items: [
+        'The code and the signals are private, so this page has no performance figures.',
       ],
     },
     outcomes: {
       title: 'What shipped',
       items: [
-        'Production-oriented research stack covering crawl → embed → alpha → alert for a 50-stock universe.',
-        'Kept proprietary — case study documents the system shape without exposing internal edge.',
+        'A deployed pipeline from news crawl to Telegram alert for 50 stocks.',
+        'The code is private. This page covers the shape of the system, not the signals.',
       ],
     },
   },
   {
     slug: 'political-roadmap',
     title: 'Political Roadmap Generator',
-    tagline: '18-slide campaign strategy from live political intelligence.',
+    dates: 'Jun – Sep 2025',
+    tagline: 'An 18-slide campaign strategy built from live political data.',
     description:
-      'AI-powered campaign strategy generator producing consultant-grade roadmaps in minutes via parallel scraping and LLaMA 3.1 analysis.',
+      'Scrapes 10 categories of sources in parallel. A LoRA-tuned LLaMA 3.1-8B with retrieval then writes the deck in 2 to 3 minutes.',
     featured: true,
     order: 5,
     tech: ['Python', 'FastAPI', 'Next.js', 'LLaMA 3.1', 'Ollama'],
     demoUrl: null,
     github: 'https://github.com/SwayamDani/Election-analysis-and-prediction',
     screenshot: null,
-    blogUrl: 'https://blogs.swayamdani.com',
-    blogLabel: 'Deep writeup (coming soon)',
-    accent: '#f472b6',
+    blogUrl: null,
     origin: {
       title: 'How the idea started',
       body: [
-        'Political strategy decks are slow and expensive when research is manual. Ground intelligence exists online — it just is not structured for decision-makers.',
-        'Built as a HandsInTech system: turn multi-source political data into an 18-slide roadmap a campaign team can actually use.',
+        'Political strategy decks are slow and expensive when research is manual. The information is online, but nobody has organised it for the people making decisions.',
+        'Built as a HandsInTech system: turn multi-source political data into an 18-slide roadmap a campaign team can use.',
       ],
     },
     process: {
@@ -232,46 +529,126 @@ export const PROJECTS = [
         {
           label: 'Parallel intelligence',
           detail:
-            'Scraping across ~10 categories in parallel, then correlating session-aware sources into a coherent brief.',
+            'Scrapes 10 categories in parallel, which made data collection 60% faster, then correlates the sources into one brief.',
         },
         {
           label: 'Domain LLM',
           detail:
-            'LoRA-adapted LLaMA 3.1-8B with RAG so recommendations stay grounded in crawled evidence, not generic LLM fluff.',
+            'LoRA-adapted LLaMA 3.1-8B with RAG so each recommendation is grounded in crawled evidence.',
         },
         {
           label: 'Delivery',
           detail:
-            'FastAPI serving + Next.js surface producing consultant-grade output in 2–3 minutes.',
+            'A FastAPI backend and Next.js front end return the finished deck in 2 to 3 minutes.',
+        },
+      ],
+    },
+    walkthrough: {
+      title: 'One deck, start to finish',
+      steps: [
+        {
+          label: 'Input',
+          detail:
+            'The user picks a party, an election type (Lok Sabha or Vidhan Sabha) and, for state elections, a state.',
+        },
+        {
+          label: 'Collect, 45 to 75 seconds',
+          detail:
+            'A crawler searches 10 categories at once, including recent developments, regional issues, opposition activity, demographics and media coverage.',
+        },
+        {
+          label: 'Retrieve',
+          detail:
+            'Survey data, party profiles and crawled text are embedded and searched with FAISS, so the model works from evidence on that party and state.',
+        },
+        {
+          label: 'Write, 90 to 120 seconds',
+          detail:
+            'LLaMA 3.1-8B writes the 18 slides in order.',
+        },
+        {
+          label: 'Export, about 5 seconds',
+          detail:
+            'The roadmap is saved as a text file with an executive summary.',
+        },
+      ],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Run the model ourselves',
+          detail:
+            'The model is served through Ollama, with no paid API behind it. LoRA adapters shift an 8B model toward political analysis without retraining all of it.',
+        },
+        {
+          label: 'Fix the structure',
+          detail:
+            'The deck always has six parts of three slides: foundation, tactics, demographics, communication, operations and measuring success. The model fills in a plan and does not invent the outline.',
+        },
+        {
+          label: 'Cache finished analysis',
+          detail:
+            'Results are stored in SQLite and reused for similar requests, which cut generation cost by 60%.',
+        },
+        {
+          label: 'Batch requests in production',
+          detail:
+            'The inference stack ran in containers on AWS ECS Fargate, with async batching and caching to hold response times under load.',
+        },
+      ],
+    },
+    figures: {
+      title: 'In numbers',
+      steps: [
+        {
+          label: '18',
+          detail:
+            'Slides in every deck.',
+        },
+        {
+          label: '15,000+',
+          detail:
+            'Words in a full roadmap.',
+        },
+        {
+          label: '2 to 3 minutes',
+          detail:
+            'Total time from request to export.',
+        },
+        {
+          label: '60%',
+          detail:
+            'Less data collection time after moving to parallel searches.',
         },
       ],
     },
     outcomes: {
       title: 'What shipped',
       items: [
-        'End-to-end proprietary generator used in a real internship context.',
-        'Demonstrated LoRA + RAG + product API as a single shipped system.',
+        'A working generator, built during the HandsInTech internship.',
+        'LoRA tuning, retrieval and the API running as one system.',
       ],
     },
   },
   {
     slug: 'crawlit',
     title: 'Crawlit',
-    tagline: 'Async crawler with login, dedupe, and link graphs.',
+    dates: 'May – Jun 2025',
+    tagline: 'An async Python crawler, published on PyPI.',
     description:
-      'Modular async crawler with login support, deduplication, and error resilience — HTML parsing, link graphs, and metadata with ~70% lower latency vs a sync baseline.',
+      'Sync and async engines, JavaScript rendering through Playwright, and robots.txt support. The async pipeline cut latency by about 70% against a synchronous baseline.',
     featured: false,
     order: 6,
-    tech: ['Python', 'Asyncio', 'SQLite', 'BeautifulSoup'],
+    tech: ['Python', 'asyncio', 'Playwright'],
     demoUrl: null,
     github: 'https://github.com/SwayamDani/crawlit',
     screenshot: null,
     blogUrl: null,
-    accent: '#94a3b8',
     origin: {
       title: 'How the idea started',
       body: [
-        'Needed a crawler that survives logins, duplicates, and partial failures — not a weekend BeautifulSoup script.',
+        'Needed a crawler that survives logins, duplicates, and partial failures.',
       ],
     },
     process: {
@@ -287,78 +664,133 @@ export const PROJECTS = [
         },
       ],
     },
+    walkthrough: {
+      title: 'One crawl, start to finish',
+      steps: [
+        {
+          label: 'Check the rules',
+          detail:
+            'The crawler reads robots.txt, including any crawl delay, and picks up sitemaps listed there.',
+        },
+        {
+          label: 'Fetch',
+          detail:
+            'Pages are fetched breadth first, with rate limits per domain. Sites that need JavaScript can be rendered in a real browser through Playwright.',
+        },
+        {
+          label: 'Skip repeats',
+          detail:
+            'Each page’s content is hashed with SHA-256 so duplicates are dropped.',
+        },
+        {
+          label: 'Extract',
+          detail:
+            'Extractors pull out tables, forms, images, keywords, PDF text and structured data.',
+        },
+      ],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Two engines, one interface',
+          detail:
+            'The sync and async crawlers share the same API, so a script can move to async without a rewrite.',
+        },
+        {
+          label: 'Budgets',
+          detail:
+            'A crawl can be capped by pages, bandwidth or time, so it cannot run away.',
+        },
+      ],
+    },
+    figures: {
+      title: 'In numbers',
+      steps: [
+        {
+          label: '70%',
+          detail:
+            'Lower latency than the synchronous baseline.',
+        },
+        {
+          label: '646',
+          detail:
+            'Tests in the repository.',
+        },
+      ],
+    },
     outcomes: {
       title: 'What shipped',
-      items: ['Open-source crawler used as infrastructure for later AI/data projects.'],
+      items: ['Version 1.0.0 on PyPI, MIT licensed.', 'Used as infrastructure for later AI and data projects.'],
     },
   },
   {
     slug: 'styleai',
     title: 'StyleAI',
-    tagline: 'Outfit recommendations with OpenAI + DALL·E.',
+    tagline: 'Outfit suggestions in text and pictures.',
     description:
-      'AI fashion tool generating personalized outfit recommendations and visual insights.',
+      'Upload photos of your clothes. GPT-4 suggests outfits and DALL·E 3 draws them.',
     featured: false,
     order: 7,
-    tech: ['OpenAI', 'DALL·E', 'React', 'Node.js'],
+    tech: ['React', 'Node.js', 'Firebase', 'GPT-4', 'DALL·E 3'],
     demoUrl: 'https://outfit-creator-one.vercel.app/',
     github: 'https://github.com/SwayamDani/outfit_creator',
     screenshot: '/assets/projects/styleai.png',
     blogUrl: null,
-    accent: '#a78bfa',
-    origin: { title: 'How the idea started', body: ['Explored generative UI for personal style advice.'] },
+    origin: { title: 'How the idea started', body: ['An experiment in using generated images for style advice.'] },
     process: {
       title: 'How it was built',
-      steps: [{ label: 'Stack', detail: 'React + Node with OpenAI/DALL·E for text and image recommendations.' }],
+      steps: [{ label: 'Stack', detail: 'React front end, Express server, Firebase sign-in, and OpenAI models for text and images.' }],
     },
     outcomes: { title: 'What shipped', items: ['Live demo on Vercel.'] },
   },
   {
     slug: 'drai',
     title: 'DR.ai',
-    tagline: 'Medical Q&A with GPT-3.5 on Streamlit.',
-    description: 'Streamlit medical Q&A app with GPT-3.5 for accessible health information.',
+    tagline: 'A chat app for health questions.',
+    description:
+      'A hackathon project that answers health questions with GPT-4o and suggests what to ask next.',
     featured: false,
     order: 8,
-    tech: ['Python', 'Streamlit', 'GPT-3.5'],
-    demoUrl: 'https://web-production-4a51.up.railway.app/',
+    tech: ['Python', 'Flask', 'GPT-4o'],
+    demoUrl: null,
     github: 'https://github.com/SwayamDani/DR.ai',
     screenshot: '/assets/projects/drai.png',
     blogUrl: null,
-    accent: '#34d399',
     origin: { title: 'How the idea started', body: ['Bear Hack project exploring accessible medical Q&A.'] },
     process: {
       title: 'How it was built',
-      steps: [{ label: 'Stack', detail: 'Streamlit front-end with GPT-3.5 for answers.' }],
+      steps: [{ label: 'Stack', detail: 'Flask backend with GPT-4o through the OpenAI Assistants API.' }],
     },
-    outcomes: { title: 'What shipped', items: ['Hackathon demo deployed on Railway.'] },
+    outcomes: { title: 'What shipped', items: ['A working hackathon demo. It is no longer hosted.'] },
   },
   {
     slug: 'travel-planner',
     title: 'Travel Planner',
-    tagline: 'API-driven itineraries with SQL caching.',
-    description: 'Flask itinerary generator with SQL caching based on user preferences.',
+    tagline: 'Day-by-day itineraries for any city.',
+    description:
+      'Type a city, a number of days and a season. The app returns a daily plan with estimated costs.',
     featured: false,
     order: 9,
-    tech: ['Flask', 'SQL', 'API Integration'],
+    tech: ['Node.js', 'Express', 'GPT-3.5'],
     demoUrl: 'https://itinerary-generator-chi.vercel.app/',
     github: 'https://github.com/SwayamDani/itinerary_generator',
     screenshot: '/assets/projects/travel-planner.png',
     blogUrl: null,
-    accent: '#fb923c',
     origin: { title: 'How the idea started', body: ['Wanted personalized travel plans without blank-page planning.'] },
     process: {
       title: 'How it was built',
-      steps: [{ label: 'Stack', detail: 'Flask + SQL cache + external APIs for itinerary generation.' }],
+      steps: [{ label: 'Stack', detail: 'An Express server that parses the request and asks GPT-3.5 for the plan.' }],
     },
     outcomes: { title: 'What shipped', items: ['Live itinerary generator on Vercel.'] },
   },
   {
     slug: 'casino',
     title: 'Casino Game Suite',
-    tagline: 'C++ casino sim with OOP and GTEST.',
+    dates: 'Apr – Jun 2024',
+    tagline: 'Poker, roulette, blackjack and slots in C++.',
     description:
-      'Interactive C++ casino — Poker, Roulette, Blackjack, Slots — with OOP, file handling, RNG, and full GTEST coverage.',
+      'Built by a team of four. A command-line casino with saved player state, adjustable house edge and full GoogleTest coverage.',
     featured: false,
     order: 10,
     tech: ['C++', 'CMake', 'GTEST', 'OOP'],
@@ -366,11 +798,45 @@ export const PROJECTS = [
     github: 'https://github.com/SwayamDani/Casino',
     screenshot: null,
     blogUrl: null,
-    accent: '#e2e8f0',
     origin: { title: 'How the idea started', body: ['Systems coursework project focused on clean OOP and tests.'] },
     process: {
       title: 'How it was built',
       steps: [{ label: 'Engineering', detail: 'CMake + GTEST, file persistence, and multiple game modules.' }],
+    },
+    decisions: {
+      title: 'Decisions and why',
+      steps: [
+        {
+          label: 'Inheritance for the games',
+          detail:
+            'Poker, roulette, blackjack and slots are separate modules built on shared classes, so betting and balances work the same way in each.',
+        },
+        {
+          label: 'Odds that match real tables',
+          detail:
+            'The random number generator is calibrated to real casino probabilities, and the house edge can be changed.',
+        },
+        {
+          label: 'Memory checks',
+          detail:
+            'Valgrind was used to find leaks, and CMake builds the game and its tests.',
+        },
+      ],
+    },
+    figures: {
+      title: 'In numbers',
+      steps: [
+        {
+          label: '61',
+          detail:
+            'GoogleTest cases in the repository.',
+        },
+        {
+          label: '4',
+          detail:
+            'Games and four authors.',
+        },
+      ],
     },
     outcomes: { title: 'What shipped', items: ['Tested C++ suite on GitHub.'] },
   },

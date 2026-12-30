@@ -31,7 +31,9 @@ This is a **Next.js 15 App Router** personal portfolio site with Sanity CMS for 
 
 ### Page Structure
 
-The home page (`src/app/page.js`) is a single-page app composed of section components rendered in order: Hero, About, Achievements, Skills, Projects, Experience, BlogSection, Contact. All section components live in `src/app/components/`.
+The home page (`src/app/page.js`) is one continuous scrolling scene in `src/app/components/home/`: `HomeExperience.js` (sections, URL hash, scroll position), `field.js` (three.js points that morph between scenes), `shapes.js` (one drawing per section and project), `palette.js` (colors), `Panels.js` (About, Contact, project list) and `ProjectReader.js` (case study overlay). The hash names the section on screen: `#about`, `#map`, `#<slug>`, `#<slug>/case`, `#projects`, `#contact`. Adding a project means an entry in `src/lib/projects.js`, a builder in `shapes.js` and a color in `palette.js`. Experience and skills live in `src/lib/profile.js`.
+
+`/projects/[slug]` pages render `CaseStudy.js` with diagrams from `ProjectDiagram.js`.
 
 Separate routes:
 - `/blog` and `/blog/[slug]` — blog listing and individual posts
@@ -40,11 +42,7 @@ Separate routes:
 
 ### Middleware (`middleware.ts`)
 
-Two behaviors enforced at the edge:
-1. **Blog access** is restricted to `localhost:3000` only — all other hosts are redirected to `/not_found`. Since no `/not_found` route exists, this falls through to `src/app/not-found.js` (the 404 page). The blog is intentionally not publicly accessible in production.
-2. **Sanity Studio** at `/studio` is protected by HTTP Basic Auth using `STUDIO_USER` / `STUDIO_PASS` env vars.
-
-The middleware contains active `console.log` debug statements that emit on every matched request in production.
+**Sanity Studio** at `/studio` is protected by HTTP Basic Auth using the `STUDIO_USER` / `STUDIO_PASS` env vars. The blog is public and lives on this site at `/blog`.
 
 ### Sanity CMS
 
@@ -81,7 +79,7 @@ All under `src/app/api/`:
 
 ### Styling
 
-Tailwind CSS with dark mode support throughout. Global styles in `src/app/globals.css`. Three.js is used for 3D background effects in Hero; GLSL shader files (`.glsl`, `.vs`, `.fs`, `.vert`, `.frag`) are loaded as strings via Turbopack rules in `next.config.js`. Framer Motion handles scroll-triggered animations on homepage sections.
+Tailwind CSS v4. Design tokens (paper, ink, rule, accent) and shared classes are in `src/app/globals.css`; fonts (Archivo, IBM Plex Sans, IBM Plex Mono) load through `next/font` in `layout.js`. The site has one dark theme. Outside the home page, motion is limited to short CSS transitions.
 
 ### Redirect Routes
 
